@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const seo = {
+  title: 'Page not found - Praanavaidya',
+  robots: 'noindex, follow',
+  meta: [['property', 'og:site_name', 'Praanavaidya']] as [string, string, string][],
+  links: [] as [string, string][],
+  jsonLd: null,
+};
+---
+<BaseLayout seo={seo} bodyClass="error404">
+  <section class="bg-cream px-4 py-24 max-[768px]:!py-[30px] text-center">
+    <div class="mx-auto max-w-xl">
+      <p class="text-[72px] font-bold leading-none text-brand">404</p>
+      <h1 class="mt-4 text-3xl font-bold text-gray-900">Page not found</h1>
+      <p class="mt-4 text-[16px] leading-relaxed text-gray-600">
+        The page you are looking for may have moved or no longer exists.
+        Explore our treatments, meet our doctors, or book an appointment.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/" class="rounded-full bg-gradient-to-b from-[#5AD6FF] to-[#0595C4] px-8 py-3 font-semibold text-white">Go to Home</a>
+        <a href="/ayurvedic-treatments/" class="rounded-full border-2 border-brand px-8 py-3 font-semibold text-brand">View Treatments</a>
+        <a href="/ayurvedic-doctors/" class="rounded-full border-2 border-brand px-8 py-3 font-semibold text-brand">Our Doctors</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

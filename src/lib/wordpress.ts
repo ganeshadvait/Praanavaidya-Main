@@ -56,7 +56,11 @@ async function fetchAllPosts(): Promise<any[]> {
 /** Point links to the blog's posts/pages at this site; keep uploads on the blog host. */
 function rewriteLinks(html: string): string {
   const host = WP_URL.replace(/^https?:\/\//, '');
-  return html.replace(new RegExp(`(href=["'])https?://${host.replace(/\./g, '\\.')}(/(?!wp-content|wp-json)[^"']*)?`, 'g'), (_, pre, path = '/') => `${pre}${path}`);
+  return html
+    .replace(new RegExp(`(href=["'])https?://${host.replace(/\./g, '\\.')}(/(?!wp-content|wp-json)[^"']*)?`, 'g'), (_, pre, path = '/') => `${pre}${path}`)
+    // Uploads from the old WordPress site on the main domain stop existing once the domain
+    // points at this site; this site keeps copies of them under /images/.
+    .replace(/https?:\/\/(?:www\.)?praanavaidya\.com\/wp-content\/uploads\//g, '/images/');
 }
 
 function excerptWords(html: string, n = 30): string {
