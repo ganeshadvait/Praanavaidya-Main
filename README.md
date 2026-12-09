@@ -1,4 +1,4 @@
-# Praanavaidya website (Astro)
+# Praanavaidya website (Astro) -
 
 Static Astro version of https://praanavaidya.com, migrated from WordPress (Blocksy child theme + Tailwind).
 Markup, content, images and URLs match the WordPress site.
