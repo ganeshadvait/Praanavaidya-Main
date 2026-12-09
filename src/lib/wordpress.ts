@@ -63,8 +63,61 @@ function rewriteLinks(html: string): string {
     .replace(/https?:\/\/(?:www\.)?praanavaidya\.com\/wp-content\/uploads\//g, '/images/');
 }
 
+/**
+ * [cta_bar] shortcode, same output as the blog's PHP `cta_bar_both()`:
+ *   [cta_bar book_text="Book an Appointment Today" show_number="yes"]
+ * The blog normally expands it before sending the post; this handles posts where it arrives
+ * unexpanded (shortcode not registered, or typed with curly quotes / a missing "]").
+ */
+const CTA_PHONE = '08065903131';
+const CTA_TEXT_STYLE = 'color:#1a56db;font-weight:600;font-size:clamp(0.8rem, 2.5vw, 1.25rem);';
+const CTA_SCRIPT = `<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".cta-bar").forEach(function (bar) {
+    if (bar.dataset.ctaReady) return;
+    bar.dataset.ctaReady = "1";
+    bar.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (window.matchMedia("(max-width: 768px)").matches) {
+        window.location.href = "tel:${CTA_PHONE}";
+      } else {
+        var trigger = document.querySelector(".open-modal");
+        if (trigger) { trigger.click(); }
+      }
+    });
+  });
+});
+</script>`;
+
+function ctaBar(attrs: string): string {
+  const quotes = /&#8220;|&#8221;|&#8243;|&#8216;|&#8217;|&quot;|&#039;|[“”″‘’]/g;
+  const a = decode(attrs.replace(/<[^>]+>/g, '')).replace(quotes, '"');
+  const attr = (name: string) => (a.match(new RegExp(`${name}\\s*=\\s*"([^"]*)"`)) || a.match(new RegExp(`${name}\\s*=\\s*'([^']*)'`)) || a.match(new RegExp(`${name}\\s*=\\s*([^\\s"']+)`)) || [])[1];
+  const bookText = (attr('book_text') ?? 'Book an Appointment Today').trim();
+  const showNumber = (attr('show_number') ?? 'yes').trim().toLowerCase() === 'yes';
+  const call = `<a href="tel:${CTA_PHONE}" style="display:inline-block;white-space:nowrap;text-decoration:none;max-width:100%;${CTA_TEXT_STYLE}">📞 Call: ${CTA_PHONE}</a>`;
+  const sep = `<span class="cta-sep" style="${CTA_TEXT_STYLE}">|</span>`;
+  const book = `<a style="display:inline-block;text-decoration:none;min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal;text-align:center;${CTA_TEXT_STYLE}">📅 ${escAttr(bookText)}</a>`;
+  return `<div class="cta-bar" style="cursor:pointer;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background-color:#DEF2E2;padding:clamp(6px, 2vw, 10px) clamp(10px, 3vw, 20px);border-radius:8px;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden;">${showNumber ? call + sep + book : book}</div><a class="open-modal" style="display:none;" aria-hidden="true"></a>`;
+}
+
+function expandShortcodes(html: string): string {
+  let found = false;
+  // [cta_bar ...] — optionally alone in its own <p>, tolerant of a missing closing "]"
+  const out = html.replace(/(<p[^>]*>\s*)?\[cta_bar\b((?:(?!<\/p>)[^\]])*)\]?(\s*<\/p>)?/g, (_m, pOpen, attrs, pClose) => {
+    found = true;
+    const bar = ctaBar(attrs);
+    // keep the paragraph only if the shortcode shared it with other text
+    return pOpen && pClose ? bar : `${pOpen || ''}${bar}${pClose || ''}`;
+  });
+  // The click script, once per post. The blog adds its own copy only to the first post of each
+  // API request (PHP static $assets_added), so most expanded posts arrive without it.
+  const hasBar = found || out.includes('class="cta-bar"');
+  return hasBar && !/\.cta-bar"\)\.forEach/.test(out) ? out + CTA_SCRIPT : out;
+}
+
 function excerptWords(html: string, n = 30): string {
-  const words = stripTags(html).replace(/\[&hellip;\]|\[…\]/g, '').trim().split(' ');
+  const words = stripTags(html.replace(/\[cta_bar\b[^\]]*\]?/g, ' ')).replace(/\[&hellip;\]|\[…\]/g, '').trim().split(' ');
   return escAttr(decode(words.slice(0, n).join(' '))) + (words.length > n ? '&hellip;' : '');
 }
 
@@ -199,7 +252,7 @@ export function wordpressPosts(): Loader {
           ...(override?.cardTitle ? { cardTitle: override.cardTitle } : {}),
           bodyClass: `wp-singular post-template-default single single-post postid-${p.id} single-format-standard wp-embed-responsive wp-theme-blocksy wp-child-theme-blocksy-child`,
           seo: yoastSeo(p.yoast_head_json) ?? override?.seo ?? generatedSeo(p, slug, author.name, img),
-          content: rewriteLinks(p.content.rendered),
+          content: expandShortcodes(rewriteLinks(p.content.rendered)),
         };
         store.set({ id: slug, data: await parseData({ id: slug, data }), digest: generateDigest(`${p.id}:${p.modified_gmt}`) });
       }
