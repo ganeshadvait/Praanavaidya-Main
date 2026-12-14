@@ -1,8 +1,8 @@
 (function () {
     'use strict';
 
-    const APPS_SCRIPT_URL =
-        'https://script.google.com/macros/s/AKfycbwq7y_yrRp5eQ8yBi6oQqfNJ_utptbw9LymT_JjjjhjPaDBdnmaemGQ7Tuex5kWEuuKfw/exec';
+    /* Submissions go to this site's proxy (/api/lead/) via window.pvLead (assets/js/pv-lead.js),
+       which forwards them to the enquiry email and to DecentCare. */
 
     function initialiseAppointmentForm() {
         const form = document.getElementById('simpleGlobalForm');
@@ -322,15 +322,13 @@
                     window.location.href
                 );
 
+                const honeypot = form.querySelector('input[name="website"]');
+                formData.append('website', honeypot ? honeypot.value : '');
+
                 try {
-                    await fetch(
-                        APPS_SCRIPT_URL,
-                        {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            body: formData
-                        }
-                    );
+                    if (!window.pvLead) throw new Error('form sender not loaded');
+                    const ok = await window.pvLead.send(formData);
+                    if (!ok) throw new Error('submission failed');
 
                     form.reset();
                     resetCountry();
