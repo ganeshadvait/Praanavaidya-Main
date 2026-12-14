@@ -395,6 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <!-- Form Container -->
                     <div id="modalContent">
                              <form id="simpleGlobalForm" class="space-y-5 w-full">
+        <div class="hidden" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
         <!-- Name Input -->
         <div class="relative">
             <input 
@@ -640,8 +641,7 @@ var SIMPLE_FORM_API = {"submit":"/wp-json/form/v1/submit","autosave":"/wp-json/f
     (function () {
         'use strict';
 
-        const GOOGLE_SCRIPT_URL =
-            'https://script.google.com/macros/s/AKfycbwq7y_yrRp5eQ8yBi6oQqfNJ_utptbw9LymT_JjjjhjPaDBdnmaemGQ7Tuex5kWEuuKfw/exec';
+        /* Submissions go to this site's proxy (/api/lead/) via window.pvLead (assets/js/pv-lead.js). */
 
         function initPvContactForm() {
             const existingForm =
@@ -964,15 +964,13 @@ var SIMPLE_FORM_API = {"submit":"/wp-json/form/v1/submit","autosave":"/wp-json/f
                         window.location.href
                     );
 
+                    const honeypot = form.querySelector('input[name="website"]');
+                    formData.append('website', honeypot ? honeypot.value : '');
+
                     try {
-                        await fetch(
-                            GOOGLE_SCRIPT_URL,
-                            {
-                                method: 'POST',
-                                mode: 'no-cors',
-                                body: formData
-                            }
-                        );
+                        if (!window.pvLead) throw new Error('form sender not loaded');
+                        const ok = await window.pvLead.send(formData);
+                        if (!ok) throw new Error('submission failed');
 
                         form.reset();
 

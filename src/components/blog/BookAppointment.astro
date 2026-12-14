@@ -50,12 +50,13 @@
     <div class=" w-full">
       <div class="bg-white md:p-10 p-6 pt-8 rounded-[22px] shadow-xl">
 
-        <form class="space-y-6">
+        <form id="pvBlogBookForm" class="space-y-6" novalidate>
+          <div class="hidden" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
 
           <!-- Name -->
           <div>
             <label class="block mb-1 font-medium text-sm">Full Name</label>
-            <input type="text"
+            <input type="text" name="full_name" required minlength="2" maxlength="80"
               class="w-full border border-[#E5E5E5] rounded-full px-5 py-3 text-sm focus:outline-none"
               placeholder="Enter your full name">
           </div>
@@ -63,7 +64,7 @@
           <!-- Email -->
           <div>
             <label class="block mb-1 font-medium text-sm">Email</label>
-            <input type="email"
+            <input type="email" name="email"
               class="w-full border border-[#E5E5E5] rounded-full px-5 py-3 text-sm focus:outline-none"
               placeholder="Enter your email address">
           </div>
@@ -71,7 +72,7 @@
           <!-- Phone -->
           <div>
             <label class="block mb-1 font-medium text-sm">Phone Number</label>
-            <input type="text"
+            <input type="tel" name="phone_number" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}"
               class="w-full border border-[#E5E5E5] rounded-full px-5 py-3 text-sm focus:outline-none"
               placeholder="Enter your phone number">
           </div>
@@ -79,7 +80,7 @@
           <!-- Message -->
           <div>
             <label class="block mb-1 font-medium text-sm">Message</label>
-            <textarea
+            <textarea name="message"
               class="w-full border border-[#E5E5E5] rounded-2xl px-5 py-3 text-sm h-[120px] resize-none focus:outline-none"
               placeholder="Briefly describe your concern"></textarea>
           </div>
@@ -94,12 +95,55 @@
           </div>
 
           <!-- Button -->
-          <button
+          <button type="submit"
             class="w-full py-4 rounded-full text-white font-semibold text-[16px] bg-gradient-to-b from-[#5AD6FF] to-[#0595C4] shadow-lg">
             Book an Appointment
           </button>
 
+          <p data-status class="hidden text-center text-sm font-medium" role="status"></p>
+
         </form>
+        <script is:inline>
+        (function () {
+          var form = document.getElementById('pvBlogBookForm');
+          if (!form) return;
+          var status = form.querySelector('[data-status]');
+          var button = form.querySelector('button[type="submit"]');
+          function show(text, ok) {
+            status.textContent = text;
+            status.className = 'text-center text-sm font-medium ' + (ok ? 'text-green-700' : 'text-red-600');
+          }
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = form.full_name.value.trim();
+            var phone = form.phone_number.value.replace(/\D/g, '');
+            if (name.length < 2) { show('Please enter your full name.', false); form.full_name.focus(); return; }
+            if (phone.length !== 10) { show('Please enter a valid 10-digit phone number.', false); form.phone_number.focus(); return; }
+            if (!window.pvLead) { show('Something went wrong. Please try again.', false); return; }
+            var label = button.textContent;
+            button.disabled = true;
+            button.textContent = 'Submitting...';
+            window.pvLead.send({
+              form_type: 'book_appointment',
+              full_name: name,
+              country_code: '+91',
+              phone_number: phone,
+              email: form.email.value.trim(),
+              message: form.message.value.trim(),
+              website: form.website.value,
+            }).then(function (ok) {
+              if (!ok) throw new Error('failed');
+              form.reset();
+              show('Thank you. Your details have been submitted successfully.', true);
+            }).catch(function () {
+              show('Unable to submit your details. Please try again.', false);
+            }).finally(function () {
+              button.disabled = false;
+              button.textContent = label;
+            });
+          });
+        })();
+        </script>
 
       </div>
     </div>
