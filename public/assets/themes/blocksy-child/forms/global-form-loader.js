@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    /* Submissions go to this site's proxy (/api/lead/) via window.pvLead (assets/js/pv-lead.js),
+    /* Submissions go to this site's proxy (/api/google-sheet-lead/ + /api/decentcare-lead/) via window.pvLead (assets/js/pv-lead.js),
        which forwards them to the enquiry email and to DecentCare. */
 
     function initialiseAppointmentForm() {

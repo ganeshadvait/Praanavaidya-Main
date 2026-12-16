@@ -60,7 +60,10 @@ function rewriteLinks(html: string): string {
     .replace(new RegExp(`(href=["'])https?://${host.replace(/\./g, '\\.')}(/(?!wp-content|wp-json)[^"']*)?`, 'g'), (_, pre, path = '/') => `${pre}${path}`)
     // Uploads from the old WordPress site on the main domain stop existing once the domain
     // points at this site; this site keeps copies of them under /images/.
-    .replace(/https?:\/\/(?:www\.)?praanavaidya\.com\/wp-content\/uploads\//g, '/images/');
+    .replace(/https?:\/\/(?:www\.)?praanavaidya\.com\/wp-content\/uploads\//g, '/images/')
+    // renamed page (old misspelled URL still redirects, but link straight to the new one)
+    .replace(/(href=["'](?:https?:\/\/(?:www\.)?praanavaidya\.com)?\/(?:ayurvedic-)?treatments?\/)diabates(?:-reversal)?\//g, '$1diabetes/')
+    .replace(/(href=["'](?:https?:\/\/(?:www\.)?praanavaidya\.com)?\/)treatments?\/diabetes\//g, '$1ayurvedic-treatments/diabetes/');
 }
 
 /**

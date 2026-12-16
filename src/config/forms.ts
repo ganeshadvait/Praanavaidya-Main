@@ -1,6 +1,7 @@
 /**
  * Form endpoints, one entry per hospital. Server-side only: the browser never sees these URLs,
- * it posts to this site's own proxy (/api/lead/), which forwards to them.
+ * it posts to this site's own proxy routes, which forward to them:
+ *   /api/google-sheet-lead/ -> appsScriptUrl,  /api/decentcare-lead/ -> decentcareWebhookUrl
  *
  * The real URLs are secrets: set them as environment variables in Vercel
  * (Project → Settings → Environment Variables) and in a local .env file. See .env.example.
@@ -10,7 +11,7 @@
 /** Which hospital this site is. */
 export const HOSPITAL = 'praanavaidya';
 
-/** DecentCare's documented placeholder webhook, used until the real one is configured. */
+/** Fallback DecentCare webhook, used when DECENTCARE_WEBHOOK_URL_PRAANAVAIDYA is not set. */
 const DECENTCARE_PLACEHOLDER =
   'https://api.prod.decentcare.ai/api/v1/webhooks/website-form/06a3e7b4-c823-7bca-8000-2e17ef7570ae/BHuDPMP0sdK_033ZplPLQ35Fozh62NyEzjCwM4FS_vM';
 
