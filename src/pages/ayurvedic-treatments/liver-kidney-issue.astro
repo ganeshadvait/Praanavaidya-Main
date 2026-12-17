@@ -106,7 +106,7 @@ const page = {
 				<!-- CTA Button -->
                 <div class="hero-cta-wrapper mt-8 max-[768px]:!mt-[18px] flex justify-center md:justify-start">
                     <a href="#"
-                       class="hero-cta-smart inline-flex items-center gap-2.5 bg-white !text-[#0595C4] hover:!text-[#0595C4] focus:!text-[#0595C4] font-semibold text-[16px] md:text-[20px] px-8 py-3.5 rounded-full hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                       class="open-modal hero-cta-smart inline-flex items-center gap-2.5 bg-white !text-[#0595C4] hover:!text-[#0595C4] focus:!text-[#0595C4] font-semibold text-[16px] md:text-[20px] px-8 py-3.5 rounded-full hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
                         Book appointment                    </a>
                 </div>
 				
@@ -186,7 +186,7 @@ const page = {
                    <!-- CTA Button -->
                 <div class="mt-8 max-[768px]:!mt-[18px] flex justify-start ">
                     <a href="#"
-                       class="hero-cta-smart inline-flex items-center bg-gradient-to-b from-[#5AD6FF] to-[#0595C4] !text-white hover:!text-white focus:!text-white active:!text-white visited:!text-white font-semibold text-[14px] md:text-[16px] px-8 py-3.5 rounded-full shadow-md hover:opacity-90 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer [-webkit-tap-highlight-color:transparent]">
+                       class="open-modal hero-cta-smart inline-flex items-center bg-gradient-to-b from-[#5AD6FF] to-[#0595C4] !text-white hover:!text-white focus:!text-white active:!text-white visited:!text-white font-semibold text-[14px] md:text-[16px] px-8 py-3.5 rounded-full shadow-md hover:opacity-90 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer [-webkit-tap-highlight-color:transparent]">
                         Get Consultation Now                    </a>
                 </div>
             </div>
@@ -657,10 +657,10 @@ function pv_toggleFAQ(i) {
 // Initialize on page load
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function() {
-        pv_renderFAQ();
+        if (typeof pv_renderFAQ === 'function') pv_renderFAQ();
     });
 } else {
-    pv_renderFAQ();
+    if (typeof pv_renderFAQ === 'function') pv_renderFAQ();
 }
 </script>
 

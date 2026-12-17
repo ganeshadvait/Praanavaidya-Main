@@ -594,6 +594,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const track = document.getElementById("sliderTrack");
     const wrapper = document.getElementById("sliderWrapper");
+    if (!track || !wrapper) return; // slider only exists on some pages
     const slides = track.children;
     const totalSlides = slides.length;
 
