@@ -79,6 +79,29 @@
     line-height: 1.65;
   }
 
+  /*
+   * Site-wide heading scale. Headings in pages and components carry no size classes of their own,
+   * so every page title, section title and card title is the same size everywhere.
+   * Change sizes here, not on individual headings.
+   *                  mobile   tablet (768+)   desktop (1024+)
+   *   h1 page title   30px       40px            48px
+   *   h2 section      26px       32px            40px
+   *   h3 card/sub     18px       20px            20px
+   *   h4              16px       16px            16px
+   */
+  h1 {
+    @apply text-[30px] leading-[1.2] md:text-[40px] lg:text-[48px];
+  }
+  h2 {
+    @apply text-[26px] leading-[1.25] md:text-[32px] lg:text-[40px];
+  }
+  h3 {
+    @apply text-[18px] leading-[1.35] md:text-[20px];
+  }
+  h4 {
+    @apply text-[16px];
+  }
+
   /* text-level elements never draw a border unless a border-style utility is added */
   body, p, h1, h2, h3, h4, h5, h6, em, ol, ul, li, tr, th, td, dl, ins, form,
   label, table, figure, button, legend, caption, fieldset, blockquote {
@@ -262,6 +285,15 @@
   }
   .is-layout-flow :where(h1, h2, h3, h4, h5, h6) {
     margin-bottom: calc(0.3em + 10px);
+  }
+  /* headings inside article / policy text: the same article scale the blog post body uses ([slug].astro) */
+  .is-layout-flow h2,
+  .page-content .wp-block-heading:is(h2) {
+    @apply text-[22px] md:text-[26px];
+  }
+  .is-layout-flow h3,
+  .page-content .wp-block-heading:is(h3) {
+    @apply text-[20px];
   }
 
   .aligncenter {

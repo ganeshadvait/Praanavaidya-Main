@@ -86,7 +86,7 @@ const others = doctors.filter((d) => d.slug !== current);
 const fallbackImage = "this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0UwRjJGRSIvPjx0ZXh0IHg9IjE1MCIgeT0iMTUwIiBkeT0iMC4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTk1QzQiPkNVPC90ZXh0Pjwvc3ZnPg==';";
 ---
 <section class="py-16 max-[768px]:!py-[30px]">
-    <h2 class="text-center text-4xl  font-semibold my-10">Other Doctors</h2>
+    <h2 class="text-center font-semibold my-10">Other Doctors</h2>
     
 
 <script is:inline>
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function () {
                  class="mx-auto mb-5 mt-0 block h-[220px] w-[220px] rounded-[20px] bg-[#EAF6FF] object-cover object-top"
                  onerror={fallbackImage}>
 
-            <h3 class="text-xl font-bold mb-1">{d.name}</h3>
+            <h3 class="font-bold mb-1">{d.name}</h3>
 
             {d.details.map((line) => <p class="text-slate-500 mb-4">{line}</p>)}
 
