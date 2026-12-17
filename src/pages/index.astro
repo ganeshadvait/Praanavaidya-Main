@@ -958,9 +958,9 @@ const page = {
   let currentCount = null;
 
   // timings
-  const AUTO_INTERVAL_MS = 2500;   // scroll every 3 seconds
+  const AUTO_INTERVAL_MS = 2000;   // scroll every 2 seconds
   const RESUME_AFTER_MS  = 5000;   // resume 5s after user action
-  const START_DELAY_MS   = 4500;   // first scroll 3s after it becomes visible
+  const START_DELAY_MS   = 2500;   // first scroll 2.5s after it becomes visible
 
   function perSlide() {
     return window.matchMedia("(max-width: 768px)").matches ? 4 : 6;
@@ -1868,7 +1868,7 @@ const page = {
 
   function startAutoSlide() {
     stopAutoSlide();
-    autoSlideInterval = setInterval(autoSlide, 3000); // speed here
+    autoSlideInterval = setInterval(autoSlide, 2000); // speed here
   }
 
   function stopAutoSlide() {
@@ -2221,7 +2221,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!carousel) return;
 
     // --- Settings ---
-    const AUTO_SCROLL_EVERY_MS = 3000;       // 3 seconds
+    const AUTO_SCROLL_EVERY_MS = 2000;       // 2 seconds
     const PAUSE_AFTER_INTERACTION_MS = 5000; // 5 seconds
 
     let autoplayInterval = null;
@@ -4798,7 +4798,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var GAP     = 24;    /* matches gap-24px in CSS      */
     var CLONE   = 4;     /* matches $CLONE in PHP        */
     var N       = 19; /* total real videos */
-    var AUTO_MS = 3000;  /* ms between auto-advances    */
+    var AUTO_MS = 2000;  /* ms between auto-advances    */
 
     var STEP = CARD_W + GAP;  /* pixels per card slot */
 
