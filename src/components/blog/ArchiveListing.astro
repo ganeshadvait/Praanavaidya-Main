@@ -23,10 +23,10 @@ const { label, heading, description, posts, base, current, total } = Astro.props
       {label}
     </span>
 
-    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white"><Fragment set:html={heading} /></h1>
+    <h1 class="font-bold mb-4 text-white"><Fragment set:html={heading} /></h1>
 
     {description && (
-      <p class="text-white/90 text-lg max-w-2xl mx-auto"><Fragment set:html={description} /></p>
+      <p class="text-white/90 max-w-2xl mx-auto text-base md:text-lg"><Fragment set:html={description} /></p>
     )}
   </div>
 

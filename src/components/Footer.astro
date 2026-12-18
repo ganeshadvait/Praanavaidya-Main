@@ -4,12 +4,12 @@ import HiringPopup from './HiringPopup.astro';
 interface Props { showHiringPopup?: boolean }
 const { showHiringPopup = false } = Astro.props;
 ---
-<div class="rounded-t-3xl bg-brand-footer px-6 pb-12 pt-20 text-white">
+<div class="rounded-t-3xl bg-brand-footer px-6 pb-12 max-md:pb-28 md:max-[1024px]:pb-32 pt-20 text-white">
 
     <!-- DESKTOP FOOTER -->
     <div class="mx-auto max-w-[1360px] max-[768px]:!hidden min-[769px]:!block">
 
-        <div class="mb-[48px] grid grid-cols-[37%_13%_50%] gap-6">
+        <div class="mb-[48px] grid grid-cols-[37fr_13fr_50fr] gap-6">
 
             <!-- Column 1: Praanavaidya Info -->
             <div class="[grid-column:span_1]">
@@ -169,7 +169,7 @@ We believe good healthcare is a combination of treatment, guidance, clarity, and
                 <span class="[margin:0_0.75rem]">·</span>
                 <a class="[color:rgba(255,255,255,0.8)] [text-decoration:none]" href=" /privacy-policy/">Privacy Policy</a>
                 <span class="[margin:0_0.75rem]">·</span>
-                <a class="[color:rgba(255,255,255,0.8)] [text-decoration:none]" href="#">Terms & Conditions</a>
+                <span class="[color:rgba(255,255,255,0.8)]">Terms & Conditions</span>
             </div>
             <div class="[color:rgba(255,255,255,0.8)]">
                 Designed by <span class="[color:white] [font-weight:500]">Advait</span>
@@ -329,7 +329,7 @@ We believe good healthcare is a combination of treatment, guidance, clarity, and
             <div class="[margin-bottom:0.5rem]">
                 <a class="[color:rgba(255,255,255,0.8)] [text-decoration:none]" href="/privacy-policy/">Privacy Policy</a>
                 <span class="[margin:0_0.5rem]">·</span>
-                <a class="[color:rgba(255,255,255,0.8)] [text-decoration:none]" href="#">Terms & Conditions</a>
+                <span class="[color:rgba(255,255,255,0.8)]">Terms & Conditions</span>
             </div>
             <div class="[margin-top:0.75rem]">Designed by <span class="[font-weight:500] [color:white]">Advait</span></div>
         </div>
@@ -388,7 +388,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <!-- Right Side - Form Content -->
                 <div class="w-full md:w-7/12 px-8 py-8 max-[768px]:!py-[20px] lg:px-12 lg:py-10">
                     <div class="mb-8 max-[768px]:!mb-[18px]">
-                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-3">Book An Appointment</h2>
+                        <h2 class="font-bold text-gray-900 mb-3 text-[20px] leading-tight md:text-[32px]">Book An Appointment</h2>
                         <p class="hidden md:flex text-base text-gray-600 leading-relaxed">Sign up to receive your personal discount and get early access to special deals and product launches.</p>
                     </div>
                     
@@ -490,32 +490,34 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </div>
     
-    <!-- FLOATING MENU -->
+    <!-- FLOATING MENU: left edge on desktop; a bar at the bottom on tablets (768–1024px) so it does not cover the page -->
     <div id="pv-floating-menu"
      class="fixed top-1/2 -translate-y-1/2 left-0 z-[999]
             hidden md:flex flex-col
             rounded-r-xl overflow-hidden
-            shadow-lg">
+            shadow-lg
+            md:max-[1024px]:top-auto md:max-[1024px]:bottom-4 md:max-[1024px]:left-1/2 md:max-[1024px]:-translate-x-1/2 md:max-[1024px]:translate-y-0
+            md:max-[1024px]:flex-row md:max-[1024px]:rounded-2xl">
 
-                    <div class="relative w-[90px] h-auto">
+                    <div class="relative w-[90px] min-[1025px]:w-[78px] h-auto">
 
                 <a href="/careers/"
                    class="w-full h-full
                           flex flex-col items-center justify-center gap-2
-                          text-center tp-15 py-2 px-[1px]
+                          text-center tp-15 py-2 px-[1px] min-[1025px]:gap-1.5
                           bg-[#45C9F5]">
 
                     <!-- ICON -->
-                    <div class="grid place-items-center w-11 h-11 rounded-full bg-white">
+                    <div class="grid place-items-center w-11 h-11 min-[1025px]:w-[38px] min-[1025px]:h-[38px] rounded-full bg-white">
                         <img
                             src="/images/2026/07/career-logo.avif"
                             alt="Careers"
-                            class="w-6 h-6 object-contain block"
+                            class="w-6 h-6 min-[1025px]:w-[21px] min-[1025px]:h-[21px] object-contain block"
                         />
                     </div>
 
                     <!-- TEXT -->
-                    <span class="text-xs font-semibold text-gray-900 leading-tight px-1">
+                    <span class="text-xs min-[1025px]:text-[11px] font-semibold text-gray-900 leading-tight px-1">
                         Careers                    </span>
 
                     <!-- ARROW (HIDDEN – layout only) -->
@@ -523,25 +525,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 </a>
             </div>
-                    <div class="relative w-[90px] h-auto">
+                    <div class="relative w-[90px] min-[1025px]:w-[78px] h-auto">
 
                 <a href="https://wa.me/+919611773811"
                    class="w-full h-full
                           flex flex-col items-center justify-center gap-2
-                          text-center tp-15 py-2 px-[1px]
+                          text-center tp-15 py-2 px-[1px] min-[1025px]:gap-1.5
                           bg-[#13BAF1]">
 
                     <!-- ICON -->
-                    <div class="grid place-items-center w-11 h-11 rounded-full bg-white">
+                    <div class="grid place-items-center w-11 h-11 min-[1025px]:w-[38px] min-[1025px]:h-[38px] rounded-full bg-white">
                         <img
                             src="/images/2026/02/praanavaidya-whatsapp-icon.avif"
                             alt="WhatsApp"
-                            class="w-6 h-6 object-contain block"
+                            class="w-6 h-6 min-[1025px]:w-[21px] min-[1025px]:h-[21px] object-contain block"
                         />
                     </div>
 
                     <!-- TEXT -->
-                    <span class="text-xs font-semibold text-gray-900 leading-tight px-1">
+                    <span class="text-xs min-[1025px]:text-[11px] font-semibold text-gray-900 leading-tight px-1">
                         WhatsApp                    </span>
 
                     <!-- ARROW (HIDDEN – layout only) -->
@@ -549,25 +551,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 </a>
             </div>
-                    <div class="relative w-[90px] h-auto">
+                    <div class="relative w-[90px] min-[1025px]:w-[78px] h-auto">
 
                 <a href="/our-locations/"
                    class="w-full h-full
                           flex flex-col items-center justify-center gap-2
-                          text-center tp-15 py-2 px-[1px]
+                          text-center tp-15 py-2 px-[1px] min-[1025px]:gap-1.5
                           bg-[#0AAEE4]">
 
                     <!-- ICON -->
-                    <div class="grid place-items-center w-11 h-11 rounded-full bg-white">
+                    <div class="grid place-items-center w-11 h-11 min-[1025px]:w-[38px] min-[1025px]:h-[38px] rounded-full bg-white">
                         <img
                             src="/images/2026/02/praanavaidya-maps-icon.avif"
                             alt="Visit Location "
-                            class="w-6 h-6 object-contain block"
+                            class="w-6 h-6 min-[1025px]:w-[21px] min-[1025px]:h-[21px] object-contain block"
                         />
                     </div>
 
                     <!-- TEXT -->
-                    <span class="text-xs font-semibold text-gray-900 leading-tight px-1">
+                    <span class="text-xs min-[1025px]:text-[11px] font-semibold text-gray-900 leading-tight px-1">
                         Visit Location                     </span>
 
                     <!-- ARROW (HIDDEN – layout only) -->
@@ -575,25 +577,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 </a>
             </div>
-                    <div class="relative w-[90px] h-auto">
+                    <div class="relative w-[90px] min-[1025px]:w-[78px] h-auto">
 
-                <a href="tel:08065903131"
-                   class="w-full h-full
+                <a href="#"
+                   class="open-modal w-full h-full
                           flex flex-col items-center justify-center gap-2
-                          text-center tp-15 py-2 px-[1px]
+                          text-center tp-15 py-2 px-[1px] min-[1025px]:gap-1.5
                           bg-[#0595C4]">
 
                     <!-- ICON -->
-                    <div class="grid place-items-center w-11 h-11 rounded-full bg-white">
+                    <div class="grid place-items-center w-11 h-11 min-[1025px]:w-[38px] min-[1025px]:h-[38px] rounded-full bg-white">
                         <img
                             src="/images/2026/02/call-icon.avif"
                             alt="Request a call back"
-                            class="w-6 h-6 object-contain block"
+                            class="w-6 h-6 min-[1025px]:w-[21px] min-[1025px]:h-[21px] object-contain block"
                         />
                     </div>
 
                     <!-- TEXT -->
-                    <span class="text-xs font-semibold text-gray-900 leading-tight px-1">
+                    <span class="text-xs min-[1025px]:text-[11px] font-semibold text-gray-900 leading-tight px-1">
                         Request a call back                    </span>
 
                     <!-- ARROW (HIDDEN – layout only) -->
@@ -632,6 +634,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 {showHiringPopup && <HiringPopup />}
 <script is:inline id="child-js-js" src="/assets/themes/blocksy-child/script.js"></script>
+<script is:inline id="pv-drag-scroll-js" src="/assets/js/pv-drag-scroll.js" defer></script>
 <script is:inline id="form-js-js-extra">
 var SIMPLE_FORM_API = {"submit":"/wp-json/form/v1/submit","autosave":"/wp-json/form/v1/autosave"};
 //# sourceURL=form-js-js-extra

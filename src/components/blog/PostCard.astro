@@ -13,9 +13,9 @@ const { card } = post.data;
 const url = postUrl(post);
 const title = post.data.cardTitle ?? post.data.title;
 ---
-<div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 p-4">
+<div class="group flex h-full flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 p-4">
   {card.image && (
-    <div class="relative overflow-hidden h-35 md:h-64 rounded-xl mb-4">
+    <div class="relative shrink-0 overflow-hidden aspect-[16/10] md:aspect-auto md:h-64 rounded-xl mb-4">
       <img
         decoding={decoding}
         src={card.image}
@@ -26,7 +26,7 @@ const title = post.data.cardTitle ?? post.data.title;
     </div>
   )}
 
-  <div class="p-2">
+  <div class="flex flex-1 flex-col p-2">
     {card.labels.length > 0 && (
       <div class="flex flex-wrap gap-2 mb-4">
         {card.labels.map((label) => (
@@ -35,7 +35,7 @@ const title = post.data.cardTitle ?? post.data.title;
       </div>
     )}
 
-    <h3 class="text-xl font-bold mb-3 leading-tight">
+    <h3 class="font-bold mb-3 leading-tight">
       <a href={url} class="hover:text-blue-600 transition"><Fragment set:html={title} /></a>
     </h3>
 
@@ -43,7 +43,7 @@ const title = post.data.cardTitle ?? post.data.title;
       <p class="text-gray-600 text-sm mb-4 line-clamp-3"><Fragment set:html={card.excerpt} /></p>
     )}
 
-    <a href={url} class="inline-flex items-center text-[#0595C4] font-semibold text-sm">
+    <a href={url} class="mt-auto inline-flex items-center self-start pt-2 text-[#0595C4] font-semibold text-sm">
       Read More <span class="ml-2">→</span>
     </a>
   </div>

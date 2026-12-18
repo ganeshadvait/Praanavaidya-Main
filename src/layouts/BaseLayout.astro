@@ -37,6 +37,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {seo.links.map(([rel, href]) => <link rel={rel} href={href} />)}
 {seo.jsonLd && <script is:inline type="application/ld+json" class="yoast-schema-graph" set:html={seo.jsonLd}></script>}
 <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+<script is:inline>
+/* true when at least 85% of el (or 85% of the screen, for tall elements) is visible and the tab is active; used to run carousel autoplay only while the user is on that section */
+window.pvInView=function(el,min){if(!el||document.hidden)return false;var r=el.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;if(!r.height)return false;var vis=Math.min(r.bottom,vh)-Math.max(r.top,0);return vis>=Math.min(r.height,vh)*(min||0.85);};
+</script>
 <HeadScripts />
 <slot name="head" />
 </head>

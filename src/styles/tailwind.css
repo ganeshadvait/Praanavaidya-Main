@@ -79,6 +79,29 @@
     line-height: 1.65;
   }
 
+  /*
+   * Site-wide heading scale. Headings in pages and components carry no size classes of their own,
+   * so every page title, section title and card title is the same size everywhere.
+   * Change sizes here, not on individual headings.
+   *                  mobile   tablet (768+)   desktop (1024+)
+   *   h1 page title   30px       40px            48px
+   *   h2 section      26px       32px            40px
+   *   h3 card/sub     18px       20px            20px
+   *   h4              16px       16px            16px
+   */
+  h1 {
+    @apply text-[30px] leading-[1.2] md:text-[40px] lg:text-[48px];
+  }
+  h2 {
+    @apply text-[26px] leading-[1.25] md:text-[32px] lg:text-[40px];
+  }
+  h3 {
+    @apply text-[18px] leading-[1.35] md:text-[20px];
+  }
+  h4 {
+    @apply text-[16px];
+  }
+
   /* text-level elements never draw a border unless a border-style utility is added */
   body, p, h1, h2, h3, h4, h5, h6, em, ol, ul, li, tr, th, td, dl, ins, form,
   label, table, figure, button, legend, caption, fieldset, blockquote {
@@ -99,6 +122,68 @@
     section {
       padding-top: 30px !important;
       padding-bottom: 30px !important;
+    }
+
+    /* treatment pages: sections are wrapped in an outer <section>, so the padding
+       above was applied twice (plus margins). Pad each block once, and less. */
+    body.single-treatment > section {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    body.single-treatment > section:has(section) {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    body.single-treatment > section:not(:has(section)),
+    body.single-treatment > section section {
+      padding-top: 18px !important;
+      padding-bottom: 18px !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    /* the blue hero sits right under the header, with no strip above it */
+    body.single-treatment > section.treatment-hero section {
+      padding-top: 0 !important;
+    }
+  }
+
+  /* tablets (768–1024px): patient testimonial videos 3 across instead of
+     one big slide (768px) or two 320x500 cards (769–1024px) */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .vt-carousel-9x7k {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .vt-carousel-9x7k .vt-track-9x7k {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      overflow: visible !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .vt-carousel-9x7k .vt-card-9x7k,
+    .vt-carousel-9x7k .vt-card-9x7k:hover {
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      flex: none !important;
+      border-width: 6px !important;
+    }
+    .vt-carousel-9x7k .vt-video-wrapper-9x7k {
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 9 / 16;
+    }
+    /* the hover side-panel and the phone arrows/dots are not used here */
+    .vt-carousel-9x7k .vt-card-9x7k > div:not(.vt-video-wrapper-9x7k),
+    .vt-carousel-9x7k .vt-prev-9x7k,
+    .vt-carousel-9x7k .vt-next-9x7k,
+    .vt-carousel-9x7k .vt-dots-9x7k {
+      display: none !important;
     }
   }
 
@@ -262,6 +347,15 @@
   }
   .is-layout-flow :where(h1, h2, h3, h4, h5, h6) {
     margin-bottom: calc(0.3em + 10px);
+  }
+  /* headings inside article / policy text: the same article scale the blog post body uses ([slug].astro) */
+  .is-layout-flow h2,
+  .page-content .wp-block-heading:is(h2) {
+    @apply text-[22px] md:text-[26px];
+  }
+  .is-layout-flow h3,
+  .page-content .wp-block-heading:is(h3) {
+    @apply text-[20px];
   }
 
   .aligncenter {

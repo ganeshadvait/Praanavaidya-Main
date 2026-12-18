@@ -1,0 +1,225 @@
+---
+/**
+ * "Other Doctors" carousel shown on every doctor page.
+ * The doctor the current page is about is left out automatically (matched by URL slug),
+ * or pass exclude="dr-..." explicitly. Edit the list below to add, remove or reorder doctors.
+ */
+interface Props {
+  /** slug of the doctor to leave out, e.g. "dr-divya"; defaults to the current page's slug */
+  exclude?: string;
+}
+
+interface Doctor {
+  slug: string;
+  image: string;
+  alt: string;
+  name: string;
+  /** lines under the name, e.g. qualification and experience */
+  details: string[];
+}
+
+const doctors: Doctor[] = [
+  {
+    "slug": "dr-chethan-upadhyaya",
+    "image": "/images/2026/02/Dr-Chethan-Upadhyaya-2.avif",
+    "alt": "best ayurvedic doctor in bangalore",
+    "name": "Dr. Chethan Upadhyaya",
+    "details": [
+      "BAMS, MS (Ayu)",
+      "10 Years of Experience"
+    ]
+  },
+  {
+    "slug": "dr-swasthika-upadhyaya",
+    "image": "/images/2026/01/DR.-SWASTHIKA-768x880.avif",
+    "alt": "Dr. Swasthika Upadhyaya - BAMS, MD (Ayu), FAGE",
+    "name": "Dr. Swasthika Upadhyaya",
+    "details": [
+      "BAMS, MD (Ayu), FAGE",
+      "5 Years of Experience"
+    ]
+  },
+  {
+    "slug": "dr-pramod-karanth",
+    "image": "/images/2026/01/DR.-PRAMOD-768x880.avif",
+    "alt": "Dr. Pramod Karanth - BAMS MD (Ayu)",
+    "name": "Dr. Pramod Karanth",
+    "details": [
+      "BAMS MD (Ayu)",
+      "10 Years of Experience"
+    ]
+  },
+  {
+    "slug": "dr-vyshnavi-n-kini",
+    "image": "/images/2026/01/Dr.-Vyshnavi-768x880.avif",
+    "alt": "Dr. Vyshnavi N Kini - BAMS MD (Ayu)",
+    "name": "Dr. Vyshnavi N Kini",
+    "details": [
+      "BAMS MD (Ayu)",
+      "4 Years of Experience"
+    ]
+  },
+  {
+    "slug": "dr-pallavi-g-poojari",
+    "image": "/images/2026/01/Dr.-Pallavi-768x880.avif",
+    "alt": "Dr.Pallavi G Poojari - BAMS MD (Ayu)",
+    "name": "Dr.Pallavi G Poojari",
+    "details": [
+      "BAMS MD (Ayu)",
+      "5 Years of Experience"
+    ]
+  },
+  {
+    "slug": "dr-pragathi-santhanam",
+    "image": "/images/2026/01/DR.-Pragathi-768x880.avif",
+    "alt": "Dr. Pragathi Santhanam - BAMS",
+    "name": "Dr. Pragathi Santhanam",
+    "details": [
+      "BAMS",
+      "1 Years of Experience"
+    ]
+  }
+];
+
+const current = Astro.props.exclude ?? Astro.url.pathname.split('/').filter(Boolean).pop();
+const others = doctors.filter((d) => d.slug !== current);
+const fallbackImage = "this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0UwRjJGRSIvPjx0ZXh0IHg9IjE1MCIgeT0iMTUwIiBkeT0iMC4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTk1QzQiPkNVPC90ZXh0Pjwvc3ZnPg==';";
+---
+<section class="py-16 max-[768px]:!py-[30px]">
+    <h2 class="text-center font-semibold">Other Doctors</h2>
+    
+
+<script is:inline>
+document.addEventListener('DOMContentLoaded', function () {
+
+  document.querySelectorAll('.doctor-carousel-wrapper').forEach(wrapper => {
+    const carousel = wrapper.querySelector('.doctor-carousel');
+    const nextBtn  = wrapper.querySelector('.doctor-next');
+    const prevBtn  = wrapper.querySelector('.doctor-prev');
+
+    if (!carousel) return;
+
+    // --- Settings ---
+    const AUTO_SCROLL_EVERY_MS = 3000;       // 3 seconds
+    const PAUSE_AFTER_INTERACTION_MS = 5000; // 5 seconds
+
+    let autoplayInterval = null;
+    let onScreen = false; // autoplay runs only while this section is on screen
+    let resumeTimeout = null;
+
+    function scrollAmount() {
+      const card = carousel.querySelector('.doctor-grid-card');
+      return card ? (card.offsetWidth + 32) : 300;
+    }
+
+    function atEnd() {
+      return carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 5;
+    }
+
+    function scrollNext() {
+      if (window.pvInView && !window.pvInView(carousel)) return; // only while this section is on screen
+      if (atEnd()) {
+        carousel.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+      }
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (!onScreen) return;
+      autoplayInterval = setInterval(scrollNext, AUTO_SCROLL_EVERY_MS);
+    }
+
+    function stopAutoplay() {
+      if (autoplayInterval) {
+        clearInterval(autoplayInterval);
+        autoplayInterval = null;
+      }
+    }
+
+    function pauseThenResume() {
+      stopAutoplay();
+      if (resumeTimeout) clearTimeout(resumeTimeout);
+      resumeTimeout = setTimeout(startAutoplay, PAUSE_AFTER_INTERACTION_MS);
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+        pauseThenResume();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        carousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+        pauseThenResume();
+      });
+    }
+
+    ['touchstart', 'pointerdown', 'wheel'].forEach(evt => {
+      carousel.addEventListener(evt, pauseThenResume, { passive: true });
+    });
+
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', pauseThenResume);
+
+    // Start the timer only when the section scrolls into view; stop it when it leaves.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries[0].isIntersecting && (!window.pvInView || window.pvInView(carousel));
+        if (onScreen) { startAutoplay(); } else { stopAutoplay(); if (resumeTimeout) clearTimeout(resumeTimeout); }
+      }, { threshold: [0, 0.25, 0.5, 0.75, 0.85, 0.95, 1] }).observe(carousel);
+    } else {
+      onScreen = true;
+      startAutoplay();
+    }
+  });
+
+});
+</script>
+
+<div class="doctor-carousel-wrapper relative">
+
+    <!-- CAROUSEL / GRID -->
+    <div class="doctor-carousel snap-x snap-mandatory scrollbar-hide [-webkit-overflow-scrolling:touch] max-[640px]:m-auto lg:gap-5 [&>div]:shrink-0 [&>div]:snap-start max-[640px]:[&>div]:min-w-full scroll-px-4 lg:[&>div]:min-w-[300px] flex gap-10 px-4 py-10 max-[768px]:!py-[24px] max-w-[1360px] mx-auto overflow-x-auto">
+        {others.map((d) => (
+        <div class="doctor-grid-card min-w-[300px] rounded-[20px] bg-white p-8 text-center [transition:all_0.3s_ease] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] min-[641px]:max-[1023px]:min-w-0 flex-shrink-0 w-full sm:w-[32%] md:w-[32%] lg:w-[32%] md:max-[1023px]:!w-[44%] md:max-[1024px]:flex md:max-[1024px]:flex-col md:max-[1024px]:[&>a:first-of-type]:!mt-auto">
+            <img src={d.image}
+                 alt={d.alt}
+                 loading="lazy"
+                 decoding="async"
+                 class="mx-auto mb-5 mt-0 block h-[220px] w-[220px] rounded-[20px] bg-[#EAF6FF] object-cover object-top"
+                 onerror={fallbackImage}>
+
+            <h3 class="font-bold mb-1">{d.name}</h3>
+
+            {d.details.map((line) => <p class="text-slate-500 mb-4">{line}</p>)}
+
+            <a href={`/ayurvedic-doctors/${d.slug}/`} class="mt-5 block rounded-full bg-gradient-to-b from-[#5AD6FF] to-[#0595C4] p-[14px] font-semibold text-white">
+                View Profile
+            </a>
+
+            <a href="#" class="mt-[14px] block rounded-full border-2 border-solid border-brand p-[14px] font-semibold text-brand open-modal">
+                Contact Now
+            </a>
+        </div>
+        ))}
+</div>
+
+    <!-- ARROWS -->
+    <div class="[&_button]:text-[22px] [&_button]:font-bold [&_button]:leading-none w-[90%] mx-auto flex justify-end gap-4 mt-6 pr-6">
+        <button class="doctor-prev w-12 h-12 flex items-center justify-center rounded-full bg-white text-[#0595C4]
+                       border shadow-md transition-all duration-300 hover:bg-gradient-to-b hover:from-[#5AD6FF] hover:to-[#0595C4]
+                       hover:text-white hover:shadow-lg hover:shadow-cyan-500/40 hover:scale-[1.05]"
+                aria-label="Previous doctor">&larr;</button>
+        <button class="doctor-next w-12 h-12 flex items-center justify-center rounded-full bg-white text-[#0595C4]
+                       border shadow-md transition-all duration-300 hover:bg-gradient-to-b hover:from-[#5AD6FF] hover:to-[#0595C4]
+                       hover:text-white hover:shadow-lg hover:shadow-cyan-500/40 hover:scale-[1.05]"
+                aria-label="Next doctor">&rarr;</button>
+    </div>
+
+</div>
+
+</section>

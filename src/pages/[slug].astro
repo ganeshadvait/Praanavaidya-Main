@@ -22,9 +22,9 @@ const { post } = Astro.props;
             <div class="w-full md:w-1/2 py-20 px-6 text-white">
                                     <span class="inline-flex bg-white/20 px-4 py-2 rounded-full text-sm mb-5"><Fragment set:html={post.heroLabel} /></span>
                 
-                <h1 class="text-4xl md:text-5xl font-bold mb-5 text-white"><Fragment set:html={post.title} /></h1>
+                <h1 class="font-bold mb-5 text-white"><Fragment set:html={post.title} /></h1>
 
-                <p class="text-lg mb-8 max-[768px]:!mb-[18px] opacity-90"><Fragment set:html={post.heroExcerpt} /></p>
+                <p class="mb-8 max-[768px]:!mb-[18px] opacity-90 text-base md:text-lg"><Fragment set:html={post.heroExcerpt} /></p>
 
                                     <div class="flex gap-4 flex-wrap">
                         <a href="#content" class="bg-white text-cyan-500 px-8 py-4 rounded-full font-semibold">
@@ -85,7 +85,7 @@ const { post } = Astro.props;
 
     <div class="bg-white p-8 md:p-12 rounded-2xl shadow-lg" id="content">
 
-        <div class="max-w-none [&_h2]:mb-5 [&_h2]:text-[25px] [&_h2]:font-black [&_h3]:mb-5 [&_h3]:text-[20px] [&_h3]:font-bold [&_h4]:mb-5 [&_h4]:text-[18px] [&_h4]:font-semibold [&_p]:mb-[34px] [&_p]:text-[16px] [&_p]:leading-[1.8em] [&_p]:[word-break:normal] [&_ul]:mb-[14px] [&_ul]:list-outside [&_ul]:list-disc [&_ol]:mb-[14px] [&_ol]:list-outside [&_ol]:list-decimal [&_ul_ul]:list-[circle] [&_ul_ul_ul]:list-[square] [&_li]:pl-1 [&_li]:text-[16px] [&_li]:leading-[1.8em] [&_li]:marker:text-black max-[600px]:[&_.cta-bar_.cta-sep]:hidden"><Fragment set:html={post.content} /></div>
+        <div class="max-w-none [&_h2]:mb-5 [&_h2]:text-[22px] md:[&_h2]:text-[26px] [&_h2]:font-black [&_h3]:mb-5 [&_h3]:text-[20px] [&_h3]:font-bold [&_h4]:mb-5 [&_h4]:text-[18px] [&_h4]:font-semibold [&_p]:mb-[34px] [&_p]:text-[16px] [&_p]:leading-[1.8em] [&_p]:[word-break:normal] [&_ul]:mb-[14px] [&_ul]:list-outside [&_ul]:list-disc [&_ol]:mb-[14px] [&_ol]:list-outside [&_ol]:list-decimal [&_ul_ul]:list-[circle] [&_ul_ul_ul]:list-[square] [&_li]:pl-1 [&_li]:text-[16px] [&_li]:leading-[1.8em] [&_li]:marker:text-black max-[600px]:[&_.cta-bar_.cta-sep]:hidden"><Fragment set:html={post.content} /></div>
 
     </div>
 
