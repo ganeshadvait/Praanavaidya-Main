@@ -9,7 +9,7 @@ const { showHiringPopup = false } = Astro.props;
     <!-- DESKTOP FOOTER -->
     <div class="mx-auto max-w-[1360px] max-[768px]:!hidden min-[769px]:!block">
 
-        <div class="mb-[48px] grid grid-cols-[37%_13%_50%] gap-6">
+        <div class="mb-[48px] grid grid-cols-[37fr_13fr_50fr] gap-6">
 
             <!-- Column 1: Praanavaidya Info -->
             <div class="[grid-column:span_1]">
@@ -388,7 +388,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <!-- Right Side - Form Content -->
                 <div class="w-full md:w-7/12 px-8 py-8 max-[768px]:!py-[20px] lg:px-12 lg:py-10">
                     <div class="mb-8 max-[768px]:!mb-[18px]">
-                        <h2 class="font-bold text-gray-900 mb-3">Book An Appointment</h2>
+                        <h2 class="font-bold text-gray-900 mb-3 text-[20px] leading-tight md:text-[32px]">Book An Appointment</h2>
                         <p class="hidden md:flex text-base text-gray-600 leading-relaxed">Sign up to receive your personal discount and get early access to special deals and product launches.</p>
                     </div>
                     
@@ -632,6 +632,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 {showHiringPopup && <HiringPopup />}
 <script is:inline id="child-js-js" src="/assets/themes/blocksy-child/script.js"></script>
+<script is:inline id="pv-drag-scroll-js" src="/assets/js/pv-drag-scroll.js" defer></script>
 <script is:inline id="form-js-js-extra">
 var SIMPLE_FORM_API = {"submit":"/wp-json/form/v1/submit","autosave":"/wp-json/form/v1/autosave"};
 //# sourceURL=form-js-js-extra

@@ -237,7 +237,7 @@ export function wordpressPosts(): Loader {
                 width: String(img.width),
                 height: String(img.height),
                 src: img.url,
-                class: 'w-full h-full rounded-l-3xl wp-post-image',
+                class: 'w-full h-full object-cover wp-post-image',
                 alt: img.alt,
                 decoding: 'async',
                 fetchpriority: 'high',

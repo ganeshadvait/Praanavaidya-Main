@@ -342,7 +342,7 @@ const page = {
 
             <!-- Cards -->
             <div id="pvServicesCarousel"
-                 class="flex justify-center gap-6 overflow-x-auto scroll-smooth no-scrollbar scrollbar-hide py-6">
+                 class="flex justify-start gap-6 overflow-x-auto scroll-smooth no-scrollbar scrollbar-hide py-6 snap-x snap-mandatory [&>div]:snap-center [&>div:first-child]:ml-auto [&>div:last-child]:mr-auto">
 
                                 <div class="flex-none  w-[85vw] sm:w-[380px] lg:w-[360px] max-w-[360px]
             bg-white rounded-3xl overflow-hidden shadow-lg
@@ -1067,7 +1067,7 @@ const page = {
   });
 
   // user interaction pause (cards/drag/scroll/touch/click)
-  ["wheel", "scroll", "touchstart", "touchmove", "pointerdown", "pointermove", "click"].forEach(evt => {
+  ["wheel", "touchstart", "touchmove", "pointerdown", "click", "pv:dragend"].forEach(evt => {
     carousel.addEventListener(evt, pauseAndResumeLater, { passive: true });
   });
 
@@ -1103,7 +1103,7 @@ const page = {
     </div>
 </section>
 
-<div class="mx-auto my-0 min-h-screen max-w-[1200px] justify-items-center bg-cream px-5 pb-6 pt-10 max-[768px]:!min-h-[auto] max-[768px]:px-4 max-[768px]:!py-[25px]"><h2 class="mb-5 mt-0 text-center font-bold leading-[1.25] text-[#1a1a1a]">Patient Testimonials</h2><div class="vt-carousel-9x7k relative w-full max-[768px]:box-border max-[768px]:px-12 max-[768px]:[&.is-static]:p-0" id="vt-carousel-9x7k-1" role="region" aria-roledescription="carousel" aria-label="Patient Testimonials"><button type="button" class="hidden max-[768px]:flex max-[768px]:items-center max-[768px]:justify-center max-[768px]:absolute max-[768px]:top-[var(--vt-arrow-top,calc(50%_-_21px))] max-[768px]:-translate-y-1/2 max-[768px]:w-[38px] max-[768px]:h-[38px] max-[768px]:p-0 max-[768px]:border-0 max-[768px]:rounded-full max-[768px]:bg-white max-[768px]:text-brand max-[768px]:cursor-pointer max-[768px]:z-20 max-[768px]:shadow-[0_4px_14px_rgba(5,149,196,0.3)] max-[768px]:[transition:background_0.25s_ease,color_0.25s_ease,opacity_0.25s_ease] max-[768px]:hover:bg-white max-[768px]:hover:text-brand max-[768px]:hover:min-h-0 max-[768px]:hover:leading-none max-[768px]:focus:bg-white max-[768px]:focus:text-brand max-[768px]:focus:min-h-0 max-[768px]:focus:leading-none max-[768px]:[&:active:not([disabled])]:bg-brand max-[768px]:[&:active:not([disabled])]:text-white max-[768px]:focus-visible:outline max-[768px]:focus-visible:outline-[3px] max-[768px]:focus-visible:outline-[rgba(5,149,196,0.5)] max-[768px]:focus-visible:outline-offset-2 max-[768px]:disabled:opacity-[.35] max-[768px]:disabled:cursor-default max-[768px]:[&_svg]:w-5 max-[768px]:[&_svg]:h-5 max-[768px]:[&_svg]:block max-[768px]:[.is-static_&]:hidden motion-reduce:transition-none vt-prev-9x7k max-[768px]:left-0" aria-label="Previous testimonial" aria-controls="vt-carousel-9x7k-1-track" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vt-container-9x7k mx-auto grid max-w-[1400px] grid-cols-[repeat(3,auto)] flex-wrap justify-center gap-4 max-[1024px]:grid-cols-[repeat(2,auto)] max-[768px]:grid-cols-[1fr] max-[768px]:flex max-[768px]:flex-nowrap max-[768px]:justify-start max-[768px]:gap-10 max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!p-0 max-[768px]:box-border max-[768px]:overflow-x-auto max-[768px]:overflow-y-hidden max-[768px]:snap-x max-[768px]:snap-mandatory max-[768px]:scroll-smooth max-[768px]:overscroll-x-contain max-[768px]:[touch-action:pan-x_pan-y] max-[768px]:scrollbar-hide max-[768px]:[outline:none] max-[768px]:focus-visible:rounded-2xl max-[768px]:focus-visible:shadow-[0_0_0_3px_rgba(5,149,196,0.45)] motion-reduce:max-[768px]:scroll-auto vt-track-9x7k" id="vt-carousel-9x7k-1-track" tabindex="0"><div class="vt-card-9x7k group/vt relative flex h-[500px] min-h-[320px] w-[320px] flex-none cursor-pointer overflow-hidden rounded-2xl border-[10px] border-solid border-white bg-white shadow-[0_4px_20px_0_rgba(37,99,235,0.2)] [transition:width_0.5s_cubic-bezier(0.16,1,0.3,1),box-shadow_0.3s_ease] hover:w-[600px] hover:shadow-[0_8px_30px_0_rgba(37,99,235,0.3)] max-[768px]:h-auto max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:box-border max-[768px]:snap-start max-[768px]:[scroll-snap-stop:always] max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!min-w-0 max-[768px]:!max-w-full max-[768px]:!flex-[0_0_100%]" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="vt-video-wrapper-9x7k relative z-10 flex aspect-[9/16] h-full w-[300px] shrink-0 items-center justify-center bg-[#eee] max-[768px]:h-[400px] max-[768px]:w-full"><video class="vt-video-9x7k !block h-full w-full rounded-[10px] object-contain" controls playsinline preload="none"><source src="/videos/2026/12/scalp-psoriasis-patient-testimonial.mp4" type="video/mp4"></video></div><div class="flex w-0 flex-none flex-col justify-between overflow-hidden whitespace-normal rounded-[10px] px-0 py-5 text-black opacity-0 [transform:translateX(-100%)] [transition:width_0.3s_ease,padding_0.3s_ease,opacity_0.25s_ease] group-hover/vt:flex group-hover/vt:opacity-100 group-hover/vt:[transform:translateX(0)] group-[.is-playing]/vt:w-[220px] group-[.is-playing]/vt:p-5 group-[.is-playing]/vt:opacity-100 max-[768px]:!hidden"><p class="mb-[25px] leading-[1.7] text-[#333] text-[14px]">I was struggling with scalp psoriasis and constant itching. The treatment and care here have made a positive difference, and I feel much more comfortable and relaxed now.</p><div><strong></strong><br><span>Scalp Psoriasis</span></div></div></div><div class="vt-card-9x7k group/vt relative flex h-[500px] min-h-[320px] w-[320px] flex-none cursor-pointer overflow-hidden rounded-2xl border-[10px] border-solid border-white bg-white shadow-[0_4px_20px_0_rgba(37,99,235,0.2)] [transition:width_0.5s_cubic-bezier(0.16,1,0.3,1),box-shadow_0.3s_ease] hover:w-[600px] hover:shadow-[0_8px_30px_0_rgba(37,99,235,0.3)] max-[768px]:h-auto max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:box-border max-[768px]:snap-start max-[768px]:[scroll-snap-stop:always] max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!min-w-0 max-[768px]:!max-w-full max-[768px]:!flex-[0_0_100%]" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="vt-video-wrapper-9x7k relative z-10 flex aspect-[9/16] h-full w-[300px] shrink-0 items-center justify-center bg-[#eee] max-[768px]:h-[400px] max-[768px]:w-full"><video class="vt-video-9x7k !block h-full w-full rounded-[10px] object-contain" controls playsinline preload="none"><source src="/videos/2026/12/knee-joint-pain-patient-testimonial.mp4" type="video/mp4"></video></div><div class="flex w-0 flex-none flex-col justify-between overflow-hidden whitespace-normal rounded-[10px] px-0 py-5 text-black opacity-0 [transform:translateX(-100%)] [transition:width_0.3s_ease,padding_0.3s_ease,opacity_0.25s_ease] group-hover/vt:flex group-hover/vt:opacity-100 group-hover/vt:[transform:translateX(0)] group-[.is-playing]/vt:w-[220px] group-[.is-playing]/vt:p-5 group-[.is-playing]/vt:opacity-100 max-[768px]:!hidden"><p class="mb-[25px] leading-[1.7] text-[#333] text-[14px]">I was struggling with joint pain, but my experience here has been really good. The treatment and care made me feel comfortable, relaxed, and more confident about my recovery.</p><div><strong></strong><br><span>Knee &amp; Joint Pain</span></div></div></div><div class="vt-card-9x7k group/vt relative flex h-[500px] min-h-[320px] w-[320px] flex-none cursor-pointer overflow-hidden rounded-2xl border-[10px] border-solid border-white bg-white shadow-[0_4px_20px_0_rgba(37,99,235,0.2)] [transition:width_0.5s_cubic-bezier(0.16,1,0.3,1),box-shadow_0.3s_ease] hover:w-[600px] hover:shadow-[0_8px_30px_0_rgba(37,99,235,0.3)] max-[768px]:h-auto max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:box-border max-[768px]:snap-start max-[768px]:[scroll-snap-stop:always] max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!min-w-0 max-[768px]:!max-w-full max-[768px]:!flex-[0_0_100%]" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="vt-video-wrapper-9x7k relative z-10 flex aspect-[9/16] h-full w-[300px] shrink-0 items-center justify-center bg-[#eee] max-[768px]:h-[400px] max-[768px]:w-full"><video class="vt-video-9x7k !block h-full w-full rounded-[10px] object-contain" controls playsinline preload="none"><source src="/videos/2026/12/general-patient-testimonial.mp4" type="video/mp4"></video></div><div class="flex w-0 flex-none flex-col justify-between overflow-hidden whitespace-normal rounded-[10px] px-0 py-5 text-black opacity-0 [transform:translateX(-100%)] [transition:width_0.3s_ease,padding_0.3s_ease,opacity_0.25s_ease] group-hover/vt:flex group-hover/vt:opacity-100 group-hover/vt:[transform:translateX(0)] group-[.is-playing]/vt:w-[220px] group-[.is-playing]/vt:p-5 group-[.is-playing]/vt:opacity-100 max-[768px]:!hidden"><p class="mb-[25px] leading-[1.7] text-[#333] text-[14px]">I had a wonderful experience here. The staff was caring and supportive, and I felt comfortable, relaxed, and happy throughout my visit. Highly recommended!</p><div><strong></strong><br><span>Patient Experience</span></div></div></div></div><button type="button" class="hidden max-[768px]:flex max-[768px]:items-center max-[768px]:justify-center max-[768px]:absolute max-[768px]:top-[var(--vt-arrow-top,calc(50%_-_21px))] max-[768px]:-translate-y-1/2 max-[768px]:w-[38px] max-[768px]:h-[38px] max-[768px]:p-0 max-[768px]:border-0 max-[768px]:rounded-full max-[768px]:bg-white max-[768px]:text-brand max-[768px]:cursor-pointer max-[768px]:z-20 max-[768px]:shadow-[0_4px_14px_rgba(5,149,196,0.3)] max-[768px]:[transition:background_0.25s_ease,color_0.25s_ease,opacity_0.25s_ease] max-[768px]:hover:bg-white max-[768px]:hover:text-brand max-[768px]:hover:min-h-0 max-[768px]:hover:leading-none max-[768px]:focus:bg-white max-[768px]:focus:text-brand max-[768px]:focus:min-h-0 max-[768px]:focus:leading-none max-[768px]:[&:active:not([disabled])]:bg-brand max-[768px]:[&:active:not([disabled])]:text-white max-[768px]:focus-visible:outline max-[768px]:focus-visible:outline-[3px] max-[768px]:focus-visible:outline-[rgba(5,149,196,0.5)] max-[768px]:focus-visible:outline-offset-2 max-[768px]:disabled:opacity-[.35] max-[768px]:disabled:cursor-default max-[768px]:[&_svg]:w-5 max-[768px]:[&_svg]:h-5 max-[768px]:[&_svg]:block max-[768px]:[.is-static_&]:hidden motion-reduce:transition-none vt-next-9x7k max-[768px]:right-0" aria-label="Next testimonial" aria-controls="vt-carousel-9x7k-1-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><div class="vt-dots-9x7k hidden max-[768px]:mt-5 max-[768px]:flex max-[768px]:min-h-[22px] max-[768px]:flex-nowrap max-[768px]:items-center max-[768px]:justify-center max-[768px]:gap-0 max-[768px]:[.is-static_&]:hidden" role="group" aria-label="Choose slide"></div></div><div class="mt-9 p-0 text-center"><a href="/patient-testimonials/" class="m-0 inline-block rounded-[50px] bg-brand px-10 py-[14px] text-[16px] font-semibold tracking-[0.5px] text-white no-underline shadow-[0_4px_14px_rgba(5,149,196,0.3)] [transition:background_0.25s_ease,transform_0.2s_ease,box-shadow_0.25s_ease] hover:-translate-y-0.5 hover:bg-[#0478a0] hover:text-white hover:no-underline hover:shadow-[0_6px_20px_rgba(5,149,196,0.4)] active:translate-y-0 motion-reduce:transition-none">View More Testimonials</a></div></div><script is:inline id="vt-script-9x7k">
+<div class="max-[768px]:!w-full mx-auto my-0 min-h-screen max-w-[1200px] justify-items-center bg-cream px-5 pb-6 pt-10 max-[768px]:!min-h-[auto] max-[768px]:px-4 max-[768px]:!py-[25px]"><h2 class="mb-5 mt-0 text-center font-bold leading-[1.25] text-[#1a1a1a]">Patient Testimonials</h2><div class="vt-carousel-9x7k relative w-full max-[768px]:box-border max-[768px]:px-12 max-[768px]:[&.is-static]:p-0" id="vt-carousel-9x7k-1" role="region" aria-roledescription="carousel" aria-label="Patient Testimonials"><button type="button" class="hidden max-[768px]:flex max-[768px]:items-center max-[768px]:justify-center max-[768px]:absolute max-[768px]:top-[var(--vt-arrow-top,calc(50%_-_21px))] max-[768px]:-translate-y-1/2 max-[768px]:w-[38px] max-[768px]:h-[38px] max-[768px]:p-0 max-[768px]:border-0 max-[768px]:rounded-full max-[768px]:bg-white max-[768px]:text-brand max-[768px]:cursor-pointer max-[768px]:z-20 max-[768px]:shadow-[0_4px_14px_rgba(5,149,196,0.3)] max-[768px]:[transition:background_0.25s_ease,color_0.25s_ease,opacity_0.25s_ease] max-[768px]:hover:bg-white max-[768px]:hover:text-brand max-[768px]:hover:min-h-0 max-[768px]:hover:leading-none max-[768px]:focus:bg-white max-[768px]:focus:text-brand max-[768px]:focus:min-h-0 max-[768px]:focus:leading-none max-[768px]:[&:active:not([disabled])]:bg-brand max-[768px]:[&:active:not([disabled])]:text-white max-[768px]:focus-visible:outline max-[768px]:focus-visible:outline-[3px] max-[768px]:focus-visible:outline-[rgba(5,149,196,0.5)] max-[768px]:focus-visible:outline-offset-2 max-[768px]:disabled:opacity-[.35] max-[768px]:disabled:cursor-default max-[768px]:[&_svg]:w-5 max-[768px]:[&_svg]:h-5 max-[768px]:[&_svg]:block max-[768px]:[.is-static_&]:hidden motion-reduce:transition-none vt-prev-9x7k max-[768px]:left-0" aria-label="Previous testimonial" aria-controls="vt-carousel-9x7k-1-track" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vt-container-9x7k mx-auto grid max-w-[1400px] grid-cols-[repeat(3,auto)] flex-wrap justify-center gap-4 max-[1024px]:grid-cols-[repeat(2,auto)] max-[768px]:grid-cols-[1fr] max-[768px]:flex max-[768px]:flex-nowrap max-[768px]:justify-start max-[768px]:gap-10 max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!p-0 max-[768px]:box-border max-[768px]:overflow-x-auto max-[768px]:overflow-y-hidden max-[768px]:snap-x max-[768px]:snap-mandatory max-[768px]:scroll-smooth max-[768px]:overscroll-x-contain max-[768px]:[touch-action:pan-x_pan-y] max-[768px]:scrollbar-hide max-[768px]:[outline:none] max-[768px]:focus-visible:rounded-2xl max-[768px]:focus-visible:shadow-[0_0_0_3px_rgba(5,149,196,0.45)] motion-reduce:max-[768px]:scroll-auto vt-track-9x7k" id="vt-carousel-9x7k-1-track" tabindex="0"><div class="vt-card-9x7k group/vt relative flex h-[500px] min-h-[320px] w-[320px] flex-none cursor-pointer overflow-hidden rounded-2xl border-[10px] border-solid border-white bg-white shadow-[0_4px_20px_0_rgba(37,99,235,0.2)] [transition:width_0.5s_cubic-bezier(0.16,1,0.3,1),box-shadow_0.3s_ease] hover:w-[600px] hover:shadow-[0_8px_30px_0_rgba(37,99,235,0.3)] max-[768px]:h-auto max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:box-border max-[768px]:snap-start max-[768px]:[scroll-snap-stop:always] max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!min-w-0 max-[768px]:!max-w-full max-[768px]:!flex-[0_0_100%]" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="vt-video-wrapper-9x7k relative z-10 flex aspect-[9/16] h-full w-[300px] shrink-0 items-center justify-center bg-[#eee] max-[768px]:h-[400px] max-[768px]:w-full"><video class="vt-video-9x7k !block h-full w-full rounded-[10px] object-contain" controls playsinline preload="none"><source src="/videos/2026/12/scalp-psoriasis-patient-testimonial.mp4" type="video/mp4"></video></div><div class="flex w-0 flex-none flex-col justify-between overflow-hidden whitespace-normal rounded-[10px] px-0 py-5 text-black opacity-0 [transform:translateX(-100%)] [transition:width_0.3s_ease,padding_0.3s_ease,opacity_0.25s_ease] group-hover/vt:flex group-hover/vt:opacity-100 group-hover/vt:[transform:translateX(0)] group-[.is-playing]/vt:w-[220px] group-[.is-playing]/vt:p-5 group-[.is-playing]/vt:opacity-100 max-[768px]:!hidden"><p class="mb-[25px] leading-[1.7] text-[#333] text-[14px]">I was struggling with scalp psoriasis and constant itching. The treatment and care here have made a positive difference, and I feel much more comfortable and relaxed now.</p><div><strong></strong><br><span>Scalp Psoriasis</span></div></div></div><div class="vt-card-9x7k group/vt relative flex h-[500px] min-h-[320px] w-[320px] flex-none cursor-pointer overflow-hidden rounded-2xl border-[10px] border-solid border-white bg-white shadow-[0_4px_20px_0_rgba(37,99,235,0.2)] [transition:width_0.5s_cubic-bezier(0.16,1,0.3,1),box-shadow_0.3s_ease] hover:w-[600px] hover:shadow-[0_8px_30px_0_rgba(37,99,235,0.3)] max-[768px]:h-auto max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:box-border max-[768px]:snap-start max-[768px]:[scroll-snap-stop:always] max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!min-w-0 max-[768px]:!max-w-full max-[768px]:!flex-[0_0_100%]" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="vt-video-wrapper-9x7k relative z-10 flex aspect-[9/16] h-full w-[300px] shrink-0 items-center justify-center bg-[#eee] max-[768px]:h-[400px] max-[768px]:w-full"><video class="vt-video-9x7k !block h-full w-full rounded-[10px] object-contain" controls playsinline preload="none"><source src="/videos/2026/12/knee-joint-pain-patient-testimonial.mp4" type="video/mp4"></video></div><div class="flex w-0 flex-none flex-col justify-between overflow-hidden whitespace-normal rounded-[10px] px-0 py-5 text-black opacity-0 [transform:translateX(-100%)] [transition:width_0.3s_ease,padding_0.3s_ease,opacity_0.25s_ease] group-hover/vt:flex group-hover/vt:opacity-100 group-hover/vt:[transform:translateX(0)] group-[.is-playing]/vt:w-[220px] group-[.is-playing]/vt:p-5 group-[.is-playing]/vt:opacity-100 max-[768px]:!hidden"><p class="mb-[25px] leading-[1.7] text-[#333] text-[14px]">I was struggling with joint pain, but my experience here has been really good. The treatment and care made me feel comfortable, relaxed, and more confident about my recovery.</p><div><strong></strong><br><span>Knee &amp; Joint Pain</span></div></div></div><div class="vt-card-9x7k group/vt relative flex h-[500px] min-h-[320px] w-[320px] flex-none cursor-pointer overflow-hidden rounded-2xl border-[10px] border-solid border-white bg-white shadow-[0_4px_20px_0_rgba(37,99,235,0.2)] [transition:width_0.5s_cubic-bezier(0.16,1,0.3,1),box-shadow_0.3s_ease] hover:w-[600px] hover:shadow-[0_8px_30px_0_rgba(37,99,235,0.3)] max-[768px]:h-auto max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:box-border max-[768px]:snap-start max-[768px]:[scroll-snap-stop:always] max-[768px]:!m-0 max-[768px]:!w-full max-[768px]:!min-w-0 max-[768px]:!max-w-full max-[768px]:!flex-[0_0_100%]" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="vt-video-wrapper-9x7k relative z-10 flex aspect-[9/16] h-full w-[300px] shrink-0 items-center justify-center bg-[#eee] max-[768px]:h-[400px] max-[768px]:w-full"><video class="vt-video-9x7k !block h-full w-full rounded-[10px] object-contain" controls playsinline preload="none"><source src="/videos/2026/12/general-patient-testimonial.mp4" type="video/mp4"></video></div><div class="flex w-0 flex-none flex-col justify-between overflow-hidden whitespace-normal rounded-[10px] px-0 py-5 text-black opacity-0 [transform:translateX(-100%)] [transition:width_0.3s_ease,padding_0.3s_ease,opacity_0.25s_ease] group-hover/vt:flex group-hover/vt:opacity-100 group-hover/vt:[transform:translateX(0)] group-[.is-playing]/vt:w-[220px] group-[.is-playing]/vt:p-5 group-[.is-playing]/vt:opacity-100 max-[768px]:!hidden"><p class="mb-[25px] leading-[1.7] text-[#333] text-[14px]">I had a wonderful experience here. The staff was caring and supportive, and I felt comfortable, relaxed, and happy throughout my visit. Highly recommended!</p><div><strong></strong><br><span>Patient Experience</span></div></div></div></div><button type="button" class="hidden max-[768px]:flex max-[768px]:items-center max-[768px]:justify-center max-[768px]:absolute max-[768px]:top-[var(--vt-arrow-top,calc(50%_-_21px))] max-[768px]:-translate-y-1/2 max-[768px]:w-[38px] max-[768px]:h-[38px] max-[768px]:p-0 max-[768px]:border-0 max-[768px]:rounded-full max-[768px]:bg-white max-[768px]:text-brand max-[768px]:cursor-pointer max-[768px]:z-20 max-[768px]:shadow-[0_4px_14px_rgba(5,149,196,0.3)] max-[768px]:[transition:background_0.25s_ease,color_0.25s_ease,opacity_0.25s_ease] max-[768px]:hover:bg-white max-[768px]:hover:text-brand max-[768px]:hover:min-h-0 max-[768px]:hover:leading-none max-[768px]:focus:bg-white max-[768px]:focus:text-brand max-[768px]:focus:min-h-0 max-[768px]:focus:leading-none max-[768px]:[&:active:not([disabled])]:bg-brand max-[768px]:[&:active:not([disabled])]:text-white max-[768px]:focus-visible:outline max-[768px]:focus-visible:outline-[3px] max-[768px]:focus-visible:outline-[rgba(5,149,196,0.5)] max-[768px]:focus-visible:outline-offset-2 max-[768px]:disabled:opacity-[.35] max-[768px]:disabled:cursor-default max-[768px]:[&_svg]:w-5 max-[768px]:[&_svg]:h-5 max-[768px]:[&_svg]:block max-[768px]:[.is-static_&]:hidden motion-reduce:transition-none vt-next-9x7k max-[768px]:right-0" aria-label="Next testimonial" aria-controls="vt-carousel-9x7k-1-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><div class="vt-dots-9x7k hidden max-[768px]:mt-5 max-[768px]:flex max-[768px]:min-h-[22px] max-[768px]:flex-nowrap max-[768px]:items-center max-[768px]:justify-center max-[768px]:gap-0 max-[768px]:[.is-static_&]:hidden" role="group" aria-label="Choose slide"></div></div><div class="mt-9 p-0 text-center"><a href="/patient-testimonials/" class="m-0 inline-block rounded-[50px] bg-brand px-10 py-[14px] text-[16px] font-semibold tracking-[0.5px] text-white no-underline shadow-[0_4px_14px_rgba(5,149,196,0.3)] [transition:background_0.25s_ease,transform_0.2s_ease,box-shadow_0.25s_ease] hover:-translate-y-0.5 hover:bg-[#0478a0] hover:text-white hover:no-underline hover:shadow-[0_6px_20px_rgba(5,149,196,0.4)] active:translate-y-0 motion-reduce:transition-none">View More Testimonials</a></div></div><script is:inline id="vt-script-9x7k">
 (function(){
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var behavior = reduce ? 'auto' : 'smooth';
@@ -1807,121 +1807,118 @@ const page = {
 
 <!-- JS -->
 <script is:inline>
-(function() {
-  const id = "ther_23aa0e";
-  const carousel = document.getElementById("pv-carousel-" + id);
-  const itemsHost = document.getElementById("pv-items-" + id);
-
+(function () {
+  var id = "ther_23aa0e";
+  var carousel = document.getElementById("pv-carousel-" + id);
+  var itemsHost = document.getElementById("pv-items-" + id);
   if (!carousel || !itemsHost) return;
 
-  const originalItems = Array.from(itemsHost.children).map(node => node.cloneNode(true));
+  // Snap to whole slides; loop jumps must be instant, so no CSS smooth scrolling.
+  carousel.classList.remove("scroll-smooth");
+  carousel.classList.add("snap-x", "snap-mandatory");
 
-  let currentPerSlide = null;
-  let autoSlideInterval;
-  let isHovered = false;
+  var AUTO_MS = 2000;          // autoplay step
+  var IDLE_AFTER_USER_MS = 4000; // wait this long after a swipe/click before autoplay resumes
+
+  var originalItems = Array.from(itemsHost.children).map(function (n) { return n.cloneNode(true); });
+  var perSlide = null;
+  var setCount = 0;            // slides in one copy of the set
+  var hovering = false, touching = false, lastUser = 0;
 
   function getPerSlide() {
     return window.matchMedia("(max-width: 768px)").matches ? 4 : 6;
   }
+  function W() { return carousel.clientWidth || 1; }
+  function index() { return Math.round(carousel.scrollLeft / W()); }
 
-  function buildSlides(perSlide) {
-    Array.from(carousel.children).forEach(child => {
-      if (child !== itemsHost) child.remove();
-    });
+  function jump(x) {
+    carousel.style.scrollSnapType = "none";
+    carousel.scrollLeft = x;
+    void carousel.offsetWidth;
+    carousel.style.scrollSnapType = "";
+  }
 
-    let slides = [];
-
-    for (let i = 0; i < originalItems.length; i += perSlide) {
-      const slide = document.createElement("div");
-      slide.className = "pv-slide grid min-w-full snap-start gap-6 p-4 min-[769px]:grid-cols-3 max-[768px]:grid-cols-1 min-[769px]:auto-rows-[1fr] max-[768px]:auto-rows-auto";
-
-      const chunk = originalItems.slice(i, i + perSlide);
-      chunk.forEach(card => slide.appendChild(card.cloneNode(true)));
-
+  // Three copies of the slides (A A A); we always rest inside the middle copy.
+  function build(per) {
+    Array.from(carousel.children).forEach(function (c) { if (c !== itemsHost) c.remove(); });
+    var slides = [];
+    for (var i = 0; i < originalItems.length; i += per) {
+      var slide = document.createElement("div");
+      slide.className = "pv-slide grid min-w-full snap-start [scroll-snap-stop:always] gap-6 p-4 min-[769px]:grid-cols-3 max-[768px]:grid-cols-1 min-[769px]:auto-rows-[1fr] max-[768px]:auto-rows-auto";
+      originalItems.slice(i, i + per).forEach(function (card) { slide.appendChild(card.cloneNode(true)); });
       slides.push(slide);
     }
-
-    // 🔥 CLONE FOR INFINITE LOOP
-    slides.forEach(s => carousel.appendChild(s.cloneNode(true)));
-    slides.forEach(s => carousel.appendChild(s));
-
-    carousel.scrollLeft = carousel.scrollWidth / 2; // start from middle
-  }
-
-  function applyLayout() {
-    const perSlide = getPerSlide();
-    if (perSlide === currentPerSlide) return;
-    currentPerSlide = perSlide;
-    buildSlides(perSlide);
-  }
-
-  function autoSlide() {
-    if (isHovered) return;
-
-    const slide = carousel.querySelector(".pv-slide");
-    if (!slide) return;
-
-    const slideWidth = slide.getBoundingClientRect().width;
-
-    carousel.scrollBy({ left: slideWidth, behavior: "smooth" });
-  }
-
-  function startAutoSlide() {
-    stopAutoSlide();
-    autoSlideInterval = setInterval(autoSlide, 2000); // speed here
-  }
-
-  function stopAutoSlide() {
-    clearInterval(autoSlideInterval);
-  }
-
-  // 🔁 Infinite loop correction
-  carousel.addEventListener("scroll", () => {
-    const maxScroll = carousel.scrollWidth;
-    const current = carousel.scrollLeft;
-
-    if (current <= 0) {
-      carousel.scrollLeft = maxScroll / 2;
-    } else if (current >= maxScroll - carousel.clientWidth) {
-      carousel.scrollLeft = maxScroll / 2;
+    setCount = slides.length;
+    for (var copy = 0; copy < 3; copy++) {
+      slides.forEach(function (s) { carousel.appendChild(copy === 1 ? s : s.cloneNode(true)); });
     }
-  });
+    jump(setCount * W());
+  }
 
-  // Pause on hover
-  carousel.addEventListener("mouseenter", () => {
-    isHovered = true;
-  });
+  // After any scroll settles, move back into the middle copy (same slide, no animation).
+  function normalize() {
+    if (!setCount) return;
+    var i = index();
+    if (i < setCount) jump((i + setCount) * W());
+    else if (i >= setCount * 2) jump((i - setCount) * W());
+  }
+  if ("onscrollend" in window) {
+    carousel.addEventListener("scrollend", normalize);
+  } else {
+    var t = null;
+    carousel.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(normalize, 160); }, { passive: true });
+  }
 
-  carousel.addEventListener("mouseleave", () => {
-    isHovered = false;
-  });
+  function go(dir) {
+    carousel.scrollTo({ left: (index() + dir) * W(), behavior: "smooth" });
+  }
 
-  // Arrows (keep same)
-  window.pvScrollTherapies = function(idArg, dir) {
-    const c = document.getElementById("pv-carousel-" + idArg);
-    if (!c) return;
+  function apply() {
+    var per = getPerSlide();
+    if (per === perSlide) { jump(index() * W()); return; }
+    perSlide = per;
+    build(per);
+  }
 
-    const slide = c.querySelector(".pv-slide");
-    const slideWidth = slide ? slide.getBoundingClientRect().width : c.clientWidth;
-
-    c.scrollBy({ left: dir * slideWidth, behavior: "smooth" });
+  // Arrows
+  window.pvScrollTherapies = function (idArg, dir) {
+    if (idArg !== id) return;
+    lastUser = Date.now();
+    go(dir);
   };
 
-  // Resize handling
-  let resizeTimer = null;
-  function onResize() {
+  // Autoplay: pause on hover, while a finger is down, and shortly after any user swipe.
+  carousel.addEventListener("mouseenter", function () { hovering = true; });
+  carousel.addEventListener("mouseleave", function () { hovering = false; });
+  carousel.addEventListener("touchstart", function () { touching = true; lastUser = Date.now(); }, { passive: true });
+  carousel.addEventListener("touchend", function () { touching = false; lastUser = Date.now(); }, { passive: true });
+  carousel.addEventListener("touchcancel", function () { touching = false; }, { passive: true });
+  carousel.addEventListener("wheel", function () { lastUser = Date.now(); }, { passive: true });
+  carousel.addEventListener("pointerdown", function () { lastUser = Date.now(); }, { passive: true });
+  carousel.addEventListener("pv:dragend", function () { lastUser = Date.now(); });
+
+  setInterval(function () {
+    if (hovering || touching || document.hidden) return;
+    if (Date.now() - lastUser < IDLE_AFTER_USER_MS) return;
+    var r = carousel.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return; // off screen
+    go(1);
+  }, AUTO_MS);
+
+  var resizeTimer = null;
+  var lastIdx = 0;
+  window.addEventListener("resize", function () {
+    if (!resizeTimer) lastIdx = index();
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      applyLayout();
-      startAutoSlide();
+    resizeTimer = setTimeout(function () {
+      resizeTimer = null;
+      var per = getPerSlide();
+      if (per !== perSlide) { perSlide = per; build(per); }
+      else jump(lastIdx * W());
     }, 150);
-  }
+  });
 
-  // INIT
-  applyLayout();
-  startAutoSlide();
-
-  window.addEventListener("resize", onResize);
+  apply();
 })();
 </script>
 
@@ -2292,7 +2289,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="doctor-carousel-wrapper relative">
 
     <!-- CAROUSEL / GRID -->
-    <div class="doctor-carousel snap-x snap-mandatory scrollbar-hide [-webkit-overflow-scrolling:touch] max-[640px]:m-auto lg:gap-5 [&>div]:shrink-0 [&>div]:snap-start max-[640px]:[&>div]:min-w-[95%] lg:[&>div]:min-w-[300px] flex gap-10 px-4 py-10 max-[768px]:!py-[24px] max-w-[1360px] mx-auto overflow-x-auto">
+    <div class="doctor-carousel snap-x snap-mandatory scrollbar-hide [-webkit-overflow-scrolling:touch] max-[640px]:m-auto lg:gap-5 [&>div]:shrink-0 [&>div]:snap-start max-[640px]:[&>div]:min-w-full scroll-px-4 lg:[&>div]:min-w-[300px] flex gap-10 px-4 py-10 max-[768px]:!py-[24px] max-w-[1360px] mx-auto overflow-x-auto">
 
         <div class="doctor-grid-card min-w-[300px] rounded-[20px] bg-white p-8 text-center [transition:all_0.3s_ease] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] min-[641px]:max-[1023px]:min-w-0 flex-shrink-0 w-full sm:w-[32%] md:w-[32%] lg:w-[32%]">
 
@@ -3012,7 +3009,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Open all 7 days</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVaidya+Ayurvedic+Hospital+-+Rajajinagar/@13.0002431,77.5495351,921m/data=!3m1!1e3!4m8!3m7!1s0x3bae17281badc1b7:0xe032b073c3c8070d!8m2!3d13.0003585!4d77.5494195!9m1!1b1!16s%2Fg%2F11q3ln1wq9!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3027,7 +3024,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3049,7 +3046,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3081,7 +3078,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVaidya+Ayurvedic+Hospital+-+Indiranagar/@12.9609883,77.645609,17z/data=!4m8!3m7!1s0x3bae170df17ad25b:0x8bf75922ecba18a7!8m2!3d12.9609883!4d77.645609!9m1!1b1!16s%2Fg%2F11w7m2x579?entry=ttu&#038;g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3096,7 +3093,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3118,7 +3115,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3150,7 +3147,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVaidya+Ayurvedic+Hospital+-+Yelahanka/@13.0980223,77.5640662,808m/data=!3m1!1e3!4m8!3m7!1s0x3bae19d9c4ef7103:0xe0033472d153e75!8m2!3d13.0980223!4d77.5640662!9m1!1b1!16s%2Fg%2F11lmkbqz1y!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3165,7 +3162,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3187,7 +3184,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3219,7 +3216,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Open all 7 days</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVidhya+Ayurvedic+Hospital+-+Jayanagar,+Bengaluru/@12.9237059,77.5739686,808m/data=!3m1!1e3!4m8!3m7!1s0x3bae152efdb644b7:0x7a07f167e0595c38!8m2!3d12.9237059!4d77.5739686!9m1!1b1!16s%2Fg%2F11zyszq6m9!5m1!1e1!18m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDkyMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3234,7 +3231,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3256,7 +3253,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3265,9 +3262,9 @@ document.addEventListener('DOMContentLoaded', function () {
                                                         </div>
 
                         <!-- Mobile: Carousel -->
-                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x scroll-smooth pb-6 
+                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-[4%] 
                             [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -3294,7 +3291,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Open all 7 days</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVaidya+Ayurvedic+Hospital+-+Rajajinagar/@13.0002431,77.5495351,921m/data=!3m1!1e3!4m8!3m7!1s0x3bae17281badc1b7:0xe032b073c3c8070d!8m2!3d13.0003585!4d77.5494195!9m1!1b1!16s%2Fg%2F11q3ln1wq9!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3309,7 +3306,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3331,14 +3328,14 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
 
     </div>
                                     </div>
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -3365,7 +3362,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVaidya+Ayurvedic+Hospital+-+Indiranagar/@12.9609883,77.645609,17z/data=!4m8!3m7!1s0x3bae170df17ad25b:0x8bf75922ecba18a7!8m2!3d12.9609883!4d77.645609!9m1!1b1!16s%2Fg%2F11w7m2x579?entry=ttu&#038;g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3380,7 +3377,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3402,14 +3399,14 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
 
     </div>
                                     </div>
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -3436,7 +3433,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVaidya+Ayurvedic+Hospital+-+Yelahanka/@13.0980223,77.5640662,808m/data=!3m1!1e3!4m8!3m7!1s0x3bae19d9c4ef7103:0xe0033472d153e75!8m2!3d13.0980223!4d77.5640662!9m1!1b1!16s%2Fg%2F11lmkbqz1y!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3451,7 +3448,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3473,14 +3470,14 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
 
     </div>
                                     </div>
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -3507,7 +3504,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Open all 7 days</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/PraanaVidhya+Ayurvedic+Hospital+-+Jayanagar,+Bengaluru/@12.9237059,77.5739686,808m/data=!3m1!1e3!4m8!3m7!1s0x3bae152efdb644b7:0x7a07f167e0595c38!8m2!3d12.9237059!4d77.5739686!9m1!1b1!16s%2Fg%2F11zyszq6m9!5m1!1e1!18m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDkyMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3522,7 +3519,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3544,7 +3541,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3592,7 +3589,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/Praanavaidya+Ayurvedic+Hospital+-+Hubballi/@15.3608276,75.112283,800m/data=!3m1!1e3!4m8!3m7!1s0x3bb8d77faa591fe5:0xc57fb18520838afe!8m2!3d15.3608276!4d75.112283!9m1!1b1!16s%2Fg%2F11xs3c1ndf!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3607,7 +3604,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3629,7 +3626,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3638,9 +3635,9 @@ document.addEventListener('DOMContentLoaded', function () {
                                                         </div>
 
                         <!-- Mobile: Carousel -->
-                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x scroll-smooth pb-6 
+                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-[4%] 
                             [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -3667,7 +3664,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/Praanavaidya+Ayurvedic+Hospital+-+Hubballi/@15.3608276,75.112283,800m/data=!3m1!1e3!4m8!3m7!1s0x3bb8d77faa591fe5:0xc57fb18520838afe!8m2!3d15.3608276!4d75.112283!9m1!1b1!16s%2Fg%2F11xs3c1ndf!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3682,7 +3679,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3704,7 +3701,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3749,7 +3746,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/Praanavaidya+Ayurvedic+Hospital+-+Mangalore/@12.889629,74.8416069,808m/data=!3m1!1e3!4m8!3m7!1s0x3ba35b3bbe50886b:0xaf18a108517b8cfc!8m2!3d12.889629!4d74.8416069!9m1!1b1!16s%2Fg%2F11mf0m1qxd!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3764,7 +3761,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3786,7 +3783,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3795,9 +3792,9 @@ document.addEventListener('DOMContentLoaded', function () {
                                                         </div>
 
                         <!-- Mobile: Carousel -->
-                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x scroll-smooth pb-6 
+                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-[4%] 
                             [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -3824,7 +3821,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/Praanavaidya+Ayurvedic+Hospital+-+Mangalore/@12.889629,74.8416069,808m/data=!3m1!1e3!4m8!3m7!1s0x3ba35b3bbe50886b:0xaf18a108517b8cfc!8m2!3d12.889629!4d74.8416069!9m1!1b1!16s%2Fg%2F11mf0m1qxd!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3839,7 +3836,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3861,7 +3858,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3906,7 +3903,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/Praanavaidya+Ayurvedic+Hospitals+-+Mumbai/@19.2922858,72.8676365,783m/data=!3m1!1e3!4m8!3m7!1s0x3be7b1002af2d27d:0x25eba949c90118f1!8m2!3d19.2922858!4d72.8676365!9m1!1b1!16s%2Fg%2F11zj0qq9m7!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3921,7 +3918,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -3943,7 +3940,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -3952,9 +3949,9 @@ document.addEventListener('DOMContentLoaded', function () {
                                                         </div>
 
                         <!-- Mobile: Carousel -->
-                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x scroll-smooth pb-6 
+                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-[4%] 
                             [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -3981,7 +3978,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://www.google.com/maps/place/Praanavaidya+Ayurvedic+Hospitals+-+Mumbai/@19.2922858,72.8676365,783m/data=!3m1!1e3!4m8!3m7!1s0x3be7b1002af2d27d:0x25eba949c90118f1!8m2!3d19.2922858!4d72.8676365!9m1!1b1!16s%2Fg%2F11zj0qq9m7!5m1!1e1?entry=ttu&#038;g_ep=EgoyMDI2MDIwMy4wIKXMDSoKLDEwMDc5MjA2OUgBUAM%3D" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -3996,7 +3993,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -4018,7 +4015,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -4063,7 +4060,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Open all 7 days</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://maps.app.goo.gl/r1qEsZhG7MrecdJt5" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -4078,7 +4075,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -4100,7 +4097,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -4109,9 +4106,9 @@ document.addEventListener('DOMContentLoaded', function () {
                                                         </div>
 
                         <!-- Mobile: Carousel -->
-                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x scroll-smooth pb-6 
+                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-[4%] 
                             [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -4138,7 +4135,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Open all 7 days</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://maps.app.goo.gl/r1qEsZhG7MrecdJt5" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -4153,7 +4150,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -4175,7 +4172,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -4220,7 +4217,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://maps.app.goo.gl/DRSXxy85xr8RwDjj9" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -4235,7 +4232,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -4257,7 +4254,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -4266,9 +4263,9 @@ document.addEventListener('DOMContentLoaded', function () {
                                                         </div>
 
                         <!-- Mobile: Carousel -->
-                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x scroll-smooth pb-6 
+                        <div class="md:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-[4%] 
                             [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                                                            <div class="w-[85vw] max-w-[400px] shrink-0 snap-center">
+                                                            <div class="w-[92%] max-w-[400px] shrink-0 snap-center [scroll-snap-stop:always]">
                                         <div class="location-card bg-white rounded-[20px] p-5 text-left 
         border border-[#EEE] shadow-sm
         transition-all duration-300 ease-out
@@ -4295,7 +4292,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <p class="mt-2 text-[14px]"><span class="font-semibold">Working Days:</span> Tuesday to Sunday (Monday closed)</p>
 
-        <div class="flex flex-row gap-4">
+        <div class="flex flex-row gap-4 max-[767px]:flex-wrap max-[767px]:gap-x-3 max-[767px]:gap-y-0 max-[767px]:[&>a]:flex-1 max-[767px]:[&>a]:min-w-fit max-[767px]:[&>a]:!px-4 [&>a>div]:justify-center [&>a>div]:whitespace-nowrap [&_svg]:shrink-0">
 			<a href="https://maps.app.goo.gl/DRSXxy85xr8RwDjj9" target="_blank" 
 			  class="mt-4
 			  text-[14px] font-semibold py-2 px-6 rounded-full
@@ -4310,7 +4307,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <path d="M9.99 11.9V8.18H19.35C19.49 8.81 19.6 9.4 19.6 10.23C19.6 15.94 15.77 20 10 20C4.48 20 0 15.52 0 10C0 4.48 4.48 0 10 0C12.7 0 14.96 0.99 16.69 2.61L13.85 5.37C13.13 4.69 11.87 3.89 10 3.89C6.69 3.89 3.99 6.64 3.99 10.01C3.99 13.38 6.69 16.13 10 16.13C13.83 16.13 15.24 13.48 15.5 11.91H9.99V11.9Z" />
 </svg>
 
-				  Google Reviews
+				  Reviews
 				</div>
 
 			</a>
@@ -4332,7 +4329,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					<path d="M8 15H10V12H13.5V14.5L17 11L13.5 7.5V10H9C8.71667 10 8.47933 10.096 8.288 10.288C8.09667 10.48 8.00067 10.7173 8 11V15ZM12 22C11.75 22 11.5043 21.95 11.263 21.85C11.0217 21.75 10.8007 21.6 10.6 21.4L2.6 13.4C2.4 13.2 2.25 12.979 2.15 12.737C2.05 12.495 2 12.2493 2 12C2 11.7507 2.05 11.505 2.15 11.263C2.25 11.021 2.4 10.8 2.6 10.6L10.6 2.6C10.8 2.4 11.021 2.25 11.263 2.15C11.505 2.05 11.7507 2 12 2C12.2493 2 12.4953 2.05 12.738 2.15C12.9807 2.25 13.2013 2.4 13.4 2.6L21.4 10.6C21.6 10.8 21.75 11.021 21.85 11.263C21.95 11.505 22 11.7507 22 12C22 12.2493 21.95 12.4953 21.85 12.738C21.75 12.9807 21.6 13.2013 21.4 13.4L13.4 21.4C13.2 21.6 12.979 21.75 12.737 21.85C12.495 21.95 12.2493 22 12 22Z" />
 				  </svg>
 
-				  Get Directions
+				  Directions
 				</div>
 			</a>
 		</div>
@@ -4425,9 +4422,14 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!dots) return;
         
         carousel.addEventListener('scroll', function() {
-            const scrollLeft = carousel.scrollLeft;
-            const cardWidth = carousel.querySelector('div').offsetWidth + 16; // width + gap
-            const activeIndex = Math.round(scrollLeft / cardWidth);
+            // the card whose centre is closest to the carousel centre
+            const mid = carousel.getBoundingClientRect().left + carousel.clientWidth / 2;
+            let activeIndex = 0, best = Infinity;
+            Array.from(carousel.children).forEach((card, i) => {
+                const r = card.getBoundingClientRect();
+                const d = Math.abs(r.left + r.width / 2 - mid);
+                if (d < best) { best = d; activeIndex = i; }
+            });
             
             dots.forEach((dot, index) => {
                 if (index === activeIndex) {
@@ -5201,13 +5203,13 @@ function pv_renderFAQ() {
     
     container.innerHTML = allFaqs.map((faq, i) => `
         <div class="border-b border-[#EEEEEE] px-[10px] pb-[32px] pt-[22px] max-[768px]:!pb-[20px] max-[768px]:!pt-[15px]">
-            <button class="pv-faq-question flex w-full cursor-pointer items-center justify-between border-none bg-transparent bg-none p-0 text-left text-[20px] font-semibold text-[#111] [transition:color_0.2s_ease] [&.active]:text-brand ${i === 0 ? 'active' : ''}" onclick="pv_toggleFAQ(${i})">
+            <button class="pv-faq-question flex w-full cursor-pointer items-center justify-between border-none bg-transparent bg-none p-0 text-left text-[16px] md:text-[20px] font-semibold text-[#111] [transition:color_0.2s_ease] [&.active]:text-brand ${i === 0 ? 'active' : ''}" onclick="pv_toggleFAQ(${i})">
                <span class="flex flex-1 items-center gap-3">
 					<span>${faq.q}</span>
 			   </span>
-                <span class="pv-faq-toggle shrink-0 text-[28px] font-semibold leading-none text-[#999] [transition:color_0.2s_ease] [&.active]:text-brand ${i === 0 ? 'active' : ''}" id="pv-icon-${i}">${i === 0 ? '−' : '+'}</span>
+                <span class="pv-faq-toggle shrink-0 text-[24px] md:text-[28px] font-semibold leading-none text-[#999] [transition:color_0.2s_ease] [&.active]:text-brand ${i === 0 ? 'active' : ''}" id="pv-icon-${i}">${i === 0 ? '−' : '+'}</span>
             </button>
-            <div class="pv-faq-answer max-h-0 mt-0 overflow-hidden text-[16px] leading-[1.7] text-[#6F6C8F] [transition:max-height_0.3s_ease] [&.open]:mt-4 ${i === 0 ? 'open' : ''}" id="pv-answer-${i}" style="max-height: ${i === 0 ? '500px' : '0px'}">
+            <div class="pv-faq-answer max-h-0 mt-0 overflow-hidden text-[14px] md:text-[16px] leading-[1.7] text-[#6F6C8F] [transition:max-height_0.3s_ease] [&.open]:mt-4 ${i === 0 ? 'open' : ''}" id="pv-answer-${i}" style="max-height: ${i === 0 ? '500px' : '0px'}">
                 ${faq.a}
             </div>
         </div>

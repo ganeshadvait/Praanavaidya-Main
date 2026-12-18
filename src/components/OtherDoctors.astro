@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="doctor-carousel-wrapper relative">
 
     <!-- CAROUSEL / GRID -->
-    <div class="doctor-carousel snap-x snap-mandatory scrollbar-hide [-webkit-overflow-scrolling:touch] max-[640px]:m-auto lg:gap-5 [&>div]:shrink-0 [&>div]:snap-start max-[640px]:[&>div]:min-w-[95%] lg:[&>div]:min-w-[300px] flex gap-10 px-4 py-10 max-[768px]:!py-[24px] max-w-[1360px] mx-auto overflow-x-auto">
+    <div class="doctor-carousel snap-x snap-mandatory scrollbar-hide [-webkit-overflow-scrolling:touch] max-[640px]:m-auto lg:gap-5 [&>div]:shrink-0 [&>div]:snap-start max-[640px]:[&>div]:min-w-full scroll-px-4 lg:[&>div]:min-w-[300px] flex gap-10 px-4 py-10 max-[768px]:!py-[24px] max-w-[1360px] mx-auto overflow-x-auto">
         {others.map((d) => (
         <div class="doctor-grid-card min-w-[300px] rounded-[20px] bg-white p-8 text-center [transition:all_0.3s_ease] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] min-[641px]:max-[1023px]:min-w-0 flex-shrink-0 w-full sm:w-[32%] md:w-[32%] lg:w-[32%]">
             <img src={d.image}

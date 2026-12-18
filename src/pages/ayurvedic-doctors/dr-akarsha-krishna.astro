@@ -610,7 +610,7 @@ const page = {
     var CARD_W  = 280;   /* matches style="width:280px"  */
     var GAP     = 24;    /* matches gap-24px in CSS      */
     var CLONE   = 4;     /* matches $CLONE in PHP        */
-    var N       = 12; /* total real videos */
+    var N       = (document.getElementById('pvTalkTrack') || { children: [] }).children.length - 2 * CLONE; /* real videos (markup has CLONE copies on each side) */
     var AUTO_MS = 3000;  /* ms between auto-advances    */
 
     var STEP = CARD_W + GAP;  /* pixels per card slot */
@@ -621,83 +621,227 @@ const page = {
     var btnPrev  = document.getElementById('pvPrevTalk');
     var btnNext  = document.getElementById('pvNextTalk');
 
-    if (!track || !viewport) return;
+    if (!track || !viewport || N < 1) return;
+
+    /* ─── Extra trailing clones ─────────────────────────── */
+    /*
+     * The markup has CLONE copies on each side. A long swipe near the end
+     * can show more than that on wide screens, so copy a few more of the
+     * first real videos onto the end (enough for the widest view + 3 cards).
+     */
+    function ensureTrailingClones() {
+        var need = Math.min(N, Math.ceil(viewport.clientWidth / STEP) + 4);
+        var have = track.children.length - CLONE - N;
+        for (var i = have; i < need; i++) {
+            var copy = track.children[CLONE + i].cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            track.appendChild(copy);
+        }
+    }
+    ensureTrailingClones();
 
     /* ─── State ─────────────────────────────────────────── */
-    var idx  = CLONE;   /* index in extended array — starts at first real card */
-    var busy = false;   /* locked while a CSS transition is in flight           */
+    /*
+     * pos is the position in card slots (it can be fractional while a
+     * finger or touchpad is moving the track). Real cards are slots
+     * CLONE .. CLONE+N-1; the clones on either side look identical, so
+     * pos can be shifted by N at any time without any visible change.
+     */
+    var pos       = CLONE;
+    var target    = CLONE;   /* slot the current animation is heading to */
+    var animating = false;
+    var animTimer = null;
+    var hovering  = false;   /* mouse is over the carousel            */
+    var dragging  = false;   /* finger / mouse button is down          */
+    var wheeling  = false;   /* touchpad swipe in progress             */
     var timer;
 
-    /* ─── Helpers ───────────────────────────────────────── */
-    function applyPos(animate) {
-        /* Add/remove the transition class so we control exactly when it runs */
-        if (animate) {
-            track.classList.add('pv-animating');
-        } else {
-            track.classList.remove('pv-animating');
-        }
-        track.style.transform = 'translateX(' + (-(idx * STEP)) + 'px)';
+    function render(animate) {
+        track.classList.toggle('pv-animating', !!animate);
+        track.style.transform = 'translateX(' + (-pos * STEP) + 'px)';
     }
 
-    /* Set the initial position instantly — no animation */
-    applyPos(false);
+    /* Move pos back into the real range; returns the shift applied. */
+    function wrap() {
+        var shift = 0;
+        while (pos >= CLONE + N - 0.5) { pos -= N; shift -= N; }
+        while (pos <  CLONE - 0.5)     { pos += N; shift += N; }
+        return shift;
+    }
 
-    /* ─── Boundary correction after each transition ─────── */
-    /*
-     * When we slide into a clone region, transitionend fires.
-     * At that point we instantly (no animation) jump to the
-     * equivalent real card. The user sees the clone slide in
-     * identically to the real card, then the position silently
-     * corrects — completely invisible.
-     */
-    track.addEventListener('transitionend', function () {
-        busy = false;
+    function finish() {
+        if (!animating) return;
+        animating = false;
+        clearTimeout(animTimer);
+        wrap();
+        render(false);
+    }
 
-        if (idx >= CLONE + N) {
-            /* Went past the appended clones — wrap to real start */
-            idx = CLONE + (idx - (CLONE + N));
-            applyPos(false);
-        } else if (idx < CLONE) {
-            /* Went before the prepended clones — wrap to real end */
-            idx = CLONE + N - (CLONE - idx);
-            applyPos(false);
-        }
+    track.addEventListener('transitionend', function (e) {
+        if (e.target === track) finish();
     });
 
-    /* ─── Move one step in a direction ─────────────────── */
-    function move(dir) {
-        if (busy) return;   /* ignore clicks mid-transition */
-        busy = true;
-        idx += dir;
-        applyPos(true);
+    function goTo(slot) {
+        pos = target = slot;
+        animating = true;
+        render(true);
+        /* safety net: never stay locked if transitionend does not fire */
+        clearTimeout(animTimer);
+        animTimer = setTimeout(finish, 700);
     }
 
-    /* ─── Button listeners ──────────────────────────────── */
-    btnNext.addEventListener('click', function () { move(1);  resetAuto(); });
-    btnPrev.addEventListener('click', function () { move(-1); resetAuto(); });
+    /* Stop an animation exactly where it is, so a new gesture can take over. */
+    function grab() {
+        if (!animating) return 0;
+        var t = getComputedStyle(track).transform;
+        var x = (t && t !== 'none') ? new DOMMatrixReadOnly(t).m41 : -pos * STEP;
+        animating = false;
+        clearTimeout(animTimer);
+        pos = -x / STEP;
+        var shift = wrap();
+        render(false);
+        return shift;
+    }
+
+    /* Stop any animation and return the card a new gesture counts from:
+       the card it was heading to, so quick repeated swipes each count. */
+    function grabCard() {
+        var heading = animating ? target : null;
+        var shift = grab();
+        return heading !== null ? heading + shift : Math.round(pos);
+    }
+
+    /* One card forward/back (arrows + autoplay). Clicks during an animation queue up. */
+    function step(dir) {
+        var base = animating ? target : Math.round(pos);
+        base += grab();
+        goTo(base + dir);
+    }
+
+    /* Where to settle after a gesture: the nearest card, but always at least
+       one card in the swipe direction if the swipe was long enough. */
+    function settle(startCard, total, minDist) {
+        var t = Math.round(pos);
+        if (t === startCard && Math.abs(total) >= minDist) t = startCard + (total < 0 ? 1 : -1);
+        t = Math.max(startCard - 3, Math.min(startCard + 3, t));
+        goTo(t);
+    }
+
+    render(false);
 
     /* ─── Auto-play ─────────────────────────────────────── */
     function startAuto() {
         clearInterval(timer);
-        timer = setInterval(function () { move(1); }, AUTO_MS);
+        timer = setInterval(function () {
+            if (hovering || dragging || wheeling || animating) return;
+            step(1);
+        }, AUTO_MS);
     }
+    startAuto();
 
-    function resetAuto() {
-        /* Restart the countdown so a manual click doesn't cause an
-           immediate auto-advance right after */
+    /* ─── Buttons ───────────────────────────────────────── */
+    btnNext.addEventListener('click', function () { step(1);  startAuto(); });
+    btnPrev.addEventListener('click', function () { step(-1); startAuto(); });
+
+    /* ─── Pause while the mouse is over the carousel ────── */
+    viewport.addEventListener('mouseenter', function () { hovering = true; });
+    viewport.addEventListener('mouseleave', function () { hovering = false; startAuto(); });
+
+    /* ─── Hand swipe (touch) and drag (mouse) ───────────── */
+    /*
+     * The track follows the finger 1:1, even if it was mid-slide when touched.
+     * On release it settles on the nearest card (at least one card for a
+     * swipe of SWIPE_MIN px). Vertical swipes still scroll the page.
+     */
+    var SWIPE_MIN = 40;
+    var dragged   = false;   /* moved far enough to block the click on a video */
+    var startX = 0, startY = 0, startPos = 0, startCard = 0, dragDx = 0, axis = null, pointerId = null;
+
+    viewport.style.touchAction = 'pan-y';
+
+    viewport.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        startCard = grabCard();
+        dragging = true; dragged = false; axis = null; dragDx = 0;
+        startX = e.clientX; startY = e.clientY; pointerId = e.pointerId;
+        startPos = pos;
+    });
+
+    viewport.addEventListener('pointermove', function (e) {
+        if (!dragging || e.pointerId !== pointerId) return;
+        var mx = e.clientX - startX, my = e.clientY - startY;
+        if (!axis) {
+            if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+            axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+            if (axis === 'y') { dragging = false; goTo(startCard); return; }  /* page scroll */
+            try { viewport.setPointerCapture(pointerId); } catch (err) {}
+        }
+        dragDx = mx;
+        if (Math.abs(mx) > 6) dragged = true;
+        pos = startPos - mx / STEP;
+        var shift = wrap();
+        startPos += shift; startCard += shift;
+        render(false);
+    });
+
+    function endDrag(e) {
+        if (!dragging || (e && e.pointerId !== pointerId)) return;
+        dragging = false;
+        try { viewport.releasePointerCapture(pointerId); } catch (err) {}
+        if (axis === 'x') settle(startCard, dragDx, SWIPE_MIN);
+        else goTo(startCard);   /* a tap: finish where it was going */
+        startAuto();
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+
+    /* A drag must not also play/pause the video under the finger */
+    viewport.addEventListener('click', function (e) {
+        if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
+    viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* ─── Laptop touchpad: two-finger sideways swipe ────── */
+    /*
+     * Sideways wheel events move the track live with the fingers (including
+     * the touchpad's coasting). When the events stop, it settles on the
+     * nearest card. Vertical scrolling is left to the page.
+     */
+    var WHEEL_MIN   = 30;    /* px of sideways travel that counts as a swipe */
+    var WHEEL_QUIET = 140;   /* ms without events = gesture finished        */
+    var wheelStart = 0, wheelTotal = 0, wheelTimer = null;
+
+    function endWheel() {
+        wheeling = false;
+        settle(wheelStart, -wheelTotal, WHEEL_MIN);  /* wheel right (+) = drag left (-) */
         startAuto();
     }
 
-    startAuto();
+    viewport.addEventListener('wheel', function (e) {
+        var dx = e.deltaX, dy = e.deltaY;
+        if (e.shiftKey && !dx) { dx = dy; dy = 0; }          /* Shift + mouse wheel */
+        if (!wheeling && Math.abs(dx) <= Math.abs(dy)) return;  /* vertical: page scrolls */
+        if (!dx) return;
+        e.preventDefault();                                   /* no browser back/forward swipe */
+        if (e.deltaMode === 1) dx *= 16;                      /* lines -> px */
+        else if (e.deltaMode === 2) dx *= viewport.clientWidth;
 
-    /* ─── Pause on hover / touch ────────────────────────── */
-    viewport.addEventListener('mouseenter', function () { clearInterval(timer); });
-    viewport.addEventListener('mouseleave', startAuto);
-    viewport.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
-    viewport.addEventListener('touchend',   startAuto, { passive: true });
+        if (!wheeling) {
+            wheelStart = grabCard();
+            wheeling = true;
+            wheelTotal = 0;
+        }
+        wheelTotal += dx;
+        pos += dx / STEP;
+        wheelStart += wrap();
+        render(false);
 
-    /* ─── Reapply position on resize (layout shift) ─────── */
-    window.addEventListener('resize', function () { applyPos(false); });
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(endWheel, WHEEL_QUIET);
+    }, { passive: false });
+
+    /* ─── Keep things right on resize ───────────────────── */
+    window.addEventListener('resize', function () { ensureTrailingClones(); render(false); });
 
 })();
 </script>

@@ -657,7 +657,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             stopAutoSlide();
             video.currentTime = 0;
-            video.play();
+            const p = video.play(); if (p && p.catch) p.catch(() => {});
 
         } else {
 
@@ -702,27 +702,61 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Swipe Support
-    wrapper.addEventListener("touchstart", (e) => {
-        startX = e.touches[0].clientX;
+    // Swipe support: finger, mouse drag and laptop touchpad
+    function prevSlide() {
+        index = Math.max(index - 1, 0);
+        goToSlide(index);
+        handleSlideChange();
+    }
+    function swipe(dx) {
+        if (dx < -50) { if (index < totalSlides - 1) nextSlide(); }
+        else if (dx > 50) prevSlide();
+        else if (!isVideoSlide()) startAutoSlide();
+    }
+
+    wrapper.style.touchAction = "pan-y";
+    let drag = null;
+    let suppressClick = false;
+    wrapper.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest && e.target.closest("#videoProgressContainer")) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
         stopAutoSlide();
     });
-
-    wrapper.addEventListener("touchend", (e) => {
-        let endX = e.changedTouches[0].clientX;
-
-        if (startX - endX > 50) {
-            nextSlide();
-        } else if (endX - startX > 50) {
-            index = Math.max(index - 1, 0);
-            goToSlide(index);
-            handleSlideChange();
-        }
-
-        if (!isVideoSlide()) {
-            startAutoSlide();
+    wrapper.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.moved && Math.abs(e.clientX - drag.x) > 8 && Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y)) {
+            drag.moved = true;
+            try { wrapper.setPointerCapture(e.pointerId); } catch (err) {}
         }
     });
+    function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag; drag = null;
+        if (d.moved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 300); swipe(e.clientX - d.x); }
+        else if (!isVideoSlide() && !wrapper.matches(":hover")) startAutoSlide();
+    }
+    wrapper.addEventListener("pointerup", endDrag);
+    wrapper.addEventListener("pointercancel", (e) => { if (drag && e.pointerId === drag.id) drag = null; });
+    wrapper.addEventListener("click", (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+    wrapper.addEventListener("dragstart", (e) => e.preventDefault());
+
+    // Touchpad: two-finger horizontal swipe = one slide per gesture
+    let wheelSum = 0, wheelLock = false, wheelTimer = null;
+    wrapper.addEventListener("wheel", (e) => {
+        const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+        if (Math.abs(dx) <= Math.abs(e.deltaY) && !e.shiftKey) return; // vertical: let the page scroll
+        e.preventDefault();
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(() => { wheelSum = 0; wheelLock = false; }, 180);
+        if (wheelLock) return;
+        wheelSum += dx;
+        if (Math.abs(wheelSum) > 40) {
+            wheelLock = true;
+            stopAutoSlide();
+            if (wheelSum > 0) { if (index < totalSlides - 1) nextSlide(); } else prevSlide();
+        }
+    }, { passive: false });
 
     // Start slider initially
     handleSlideChange();
