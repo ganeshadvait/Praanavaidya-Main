@@ -4,7 +4,7 @@ import HiringPopup from './HiringPopup.astro';
 interface Props { showHiringPopup?: boolean }
 const { showHiringPopup = false } = Astro.props;
 ---
-<div class="rounded-t-3xl bg-brand-footer px-6 pb-12 pt-20 text-white">
+<div class="rounded-t-3xl bg-brand-footer px-6 pb-12 md:max-[1024px]:pb-32 pt-20 text-white">
 
     <!-- DESKTOP FOOTER -->
     <div class="mx-auto max-w-[1360px] max-[768px]:!hidden min-[769px]:!block">
@@ -490,12 +490,14 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </div>
     
-    <!-- FLOATING MENU -->
+    <!-- FLOATING MENU: left edge on desktop; a bar at the bottom on tablets (768–1024px) so it does not cover the page -->
     <div id="pv-floating-menu"
      class="fixed top-1/2 -translate-y-1/2 left-0 z-[999]
             hidden md:flex flex-col
             rounded-r-xl overflow-hidden
-            shadow-lg">
+            shadow-lg
+            md:max-[1024px]:top-auto md:max-[1024px]:bottom-4 md:max-[1024px]:left-1/2 md:max-[1024px]:-translate-x-1/2 md:max-[1024px]:translate-y-0
+            md:max-[1024px]:flex-row md:max-[1024px]:rounded-2xl">
 
                     <div class="relative w-[90px] h-auto">
 
