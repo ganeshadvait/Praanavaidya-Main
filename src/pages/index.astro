@@ -1826,7 +1826,8 @@ const page = {
   var hovering = false, touching = false, lastUser = 0;
 
   function getPerSlide() {
-    return window.matchMedia("(max-width: 768px)").matches ? 4 : 6;
+    // phones: 4 stacked; tablets (640–1024px): 4 as a 2x2 grid; desktop: 6 as 3 columns
+    return window.matchMedia("(max-width: 1024px)").matches ? 4 : 6;
   }
   function W() { return carousel.clientWidth || 1; }
   function index() { return Math.round(carousel.scrollLeft / W()); }
@@ -1844,7 +1845,7 @@ const page = {
     var slides = [];
     for (var i = 0; i < originalItems.length; i += per) {
       var slide = document.createElement("div");
-      slide.className = "pv-slide grid min-w-full snap-start [scroll-snap-stop:always] gap-6 p-4 min-[769px]:grid-cols-3 max-[768px]:grid-cols-1 min-[769px]:auto-rows-[1fr] max-[768px]:auto-rows-auto";
+      slide.className = "pv-slide grid min-w-full snap-start [scroll-snap-stop:always] gap-6 p-4 grid-cols-1 auto-rows-auto min-[640px]:grid-cols-2 min-[640px]:auto-rows-[1fr] min-[640px]:[&>*]:!h-full min-[1025px]:grid-cols-3";
       originalItems.slice(i, i + per).forEach(function (card) { slide.appendChild(card.cloneNode(true)); });
       slides.push(slide);
     }
