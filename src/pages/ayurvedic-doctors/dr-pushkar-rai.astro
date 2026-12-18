@@ -635,7 +635,19 @@ const page = {
 
     function render(animate) {
         track.classList.toggle('pv-animating', !!animate);
-        track.style.transform = 'translateX(' + (-pos * STEP) + 'px)';
+        /* tablets: centre the cards that fit fully, with an equal peek on both sides */
+
+        var off = 0;
+
+        if (window.matchMedia("(min-width: 768px) and (max-width: 1024px)").matches) {
+
+            var vw = viewport.clientWidth, k = Math.max(1, Math.floor((vw + GAP) / STEP));
+
+            off = Math.round((vw - (k * STEP - GAP)) / 2);
+
+        }
+
+        track.style.transform = 'translateX(' + (off - pos * STEP) + 'px)';
     }
 
     /* Move pos back into the real range; returns the shift applied. */

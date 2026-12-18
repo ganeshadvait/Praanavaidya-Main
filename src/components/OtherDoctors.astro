@@ -86,7 +86,7 @@ const others = doctors.filter((d) => d.slug !== current);
 const fallbackImage = "this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0UwRjJGRSIvPjx0ZXh0IHg9IjE1MCIgeT0iMTUwIiBkeT0iMC4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwNTk1QzQiPkNVPC90ZXh0Pjwvc3ZnPg==';";
 ---
 <section class="py-16 max-[768px]:!py-[30px]">
-    <h2 class="text-center font-semibold my-10">Other Doctors</h2>
+    <h2 class="text-center font-semibold">Other Doctors</h2>
     
 
 <script is:inline>
@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <!-- CAROUSEL / GRID -->
     <div class="doctor-carousel snap-x snap-mandatory scrollbar-hide [-webkit-overflow-scrolling:touch] max-[640px]:m-auto lg:gap-5 [&>div]:shrink-0 [&>div]:snap-start max-[640px]:[&>div]:min-w-full scroll-px-4 lg:[&>div]:min-w-[300px] flex gap-10 px-4 py-10 max-[768px]:!py-[24px] max-w-[1360px] mx-auto overflow-x-auto">
         {others.map((d) => (
-        <div class="doctor-grid-card min-w-[300px] rounded-[20px] bg-white p-8 text-center [transition:all_0.3s_ease] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] min-[641px]:max-[1023px]:min-w-0 flex-shrink-0 w-full sm:w-[32%] md:w-[32%] lg:w-[32%]">
+        <div class="doctor-grid-card min-w-[300px] rounded-[20px] bg-white p-8 text-center [transition:all_0.3s_ease] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] min-[641px]:max-[1023px]:min-w-0 flex-shrink-0 w-full sm:w-[32%] md:w-[32%] lg:w-[32%] md:max-[1023px]:!w-[44%] md:max-[1024px]:flex md:max-[1024px]:flex-col md:max-[1024px]:[&>a:first-of-type]:!mt-auto">
             <img src={d.image}
                  alt={d.alt}
                  loading="lazy"
