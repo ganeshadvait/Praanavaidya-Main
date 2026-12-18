@@ -614,7 +614,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function startAutoSlide() {
         stopAutoSlide();
         interval = setInterval(() => {
-            if (!isVideoSlide()) {
+            if (!isVideoSlide() && (!window.pvInView || window.pvInView(wrapper))) {
                 nextSlide();
             }
         }, slideDelay);

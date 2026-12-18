@@ -695,6 +695,7 @@ Book an appointment with Dr. Sandhya Lakshmi for queries regarding women’s hea
         clearInterval(timer);
         timer = setInterval(function () {
             if (hovering || dragging || wheeling || animating) return;
+            if (window.pvInView && !window.pvInView(viewport)) return; // only while this section is on screen
             step(1);
         }, AUTO_MS);
     }

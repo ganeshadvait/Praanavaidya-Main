@@ -715,6 +715,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const PAUSE_AFTER_INTERACTION_MS = 5000; // 5 seconds
 
     let autoplayInterval = null;
+    let onScreen = false; // autoplay runs only while this section is on screen
     let resumeTimeout = null;
 
     function scrollAmount() {
@@ -727,6 +728,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function scrollNext() {
+      if (window.pvInView && !window.pvInView(carousel)) return; // only while this section is on screen
       if (atEnd()) {
         carousel.scrollTo({ left: 0, behavior: 'smooth' });
       } else {
@@ -736,6 +738,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function startAutoplay() {
       stopAutoplay();
+      if (!onScreen) return;
       autoplayInterval = setInterval(scrollNext, AUTO_SCROLL_EVERY_MS);
     }
 
@@ -773,7 +776,16 @@ document.addEventListener('DOMContentLoaded', function () {
     carousel.addEventListener('mouseenter', stopAutoplay);
     carousel.addEventListener('mouseleave', pauseThenResume);
 
-    startAutoplay();
+    // Start the timer only when the section scrolls into view; stop it when it leaves.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries[0].isIntersecting && (!window.pvInView || window.pvInView(carousel));
+        if (onScreen) { startAutoplay(); } else { stopAutoplay(); if (resumeTimeout) clearTimeout(resumeTimeout); }
+      }, { threshold: [0, 0.25, 0.5, 0.75, 0.85, 0.95, 1] }).observe(carousel);
+    } else {
+      onScreen = true;
+      startAutoplay();
+    }
   });
 
 });

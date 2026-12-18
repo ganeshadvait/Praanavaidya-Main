@@ -744,6 +744,7 @@ const page = {
         clearInterval(timer);
         timer = setInterval(function () {
             if (hovering || dragging || wheeling || animating) return;
+            if (window.pvInView && !window.pvInView(viewport)) return; // only while this section is on screen
             step(1);
         }, AUTO_MS);
     }
