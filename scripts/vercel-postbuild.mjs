@@ -61,13 +61,26 @@ for (const f of walk(path.join(staticDir, 'images'))) {
   if (!byDir.has(dir)) byDir.set(dir, []);
   byDir.get(dir).push(path.posix.basename(rel));
 }
+// Vercel rejects a route `src` longer than 4096 characters, so big folders are split into chunks.
+const MAX_SRC = 3500;
 for (const [dir, names] of [...byDir].sort()) {
-  imageRoutes.push(redirect(`^/wp-content/uploads/(${esc(dir)}/(?:${names.map(esc).join('|')}))$`, '/images/$1'));
+  const head = `^/wp-content/uploads/(${esc(dir)}/(?:`;
+  const tail = '))$';
+  let chunk = [];
+  const flush = () => { if (chunk.length) imageRoutes.push(redirect(head + chunk.join('|') + tail, '/images/$1')); chunk = []; };
+  for (const name of names.map(esc)) {
+    if (head.length + tail.length + chunk.join('|').length + name.length + 1 > MAX_SRC) flush();
+    chunk.push(name);
+  }
+  flush();
 }
 imageRoutes.push(redirect('^/wp-content/uploads/(.*)$', `${BLOG}/wp-content/uploads/$1`));
 
 const at = routes.findIndex((r) => r.handle === 'filesystem');
 if (at === -1) throw new Error('[vercel-postbuild] no "filesystem" handle in config.json');
 routes.splice(at, 0, ...headerRoutes, ...imageRoutes);
+// fail the build here, with a clear message, rather than at Vercel's deploy step
+const tooLong = routes.filter((r) => r.src && r.src.length > 4096);
+if (tooLong.length) throw new Error(`[vercel-postbuild] ${tooLong.length} route(s) longer than Vercel's 4096-character limit`);
 fs.writeFileSync(configFile, JSON.stringify(config, null, '\t'));
 console.log(`[vercel-postbuild] added ${headerRoutes.length} header routes and ${imageRoutes.length} old-image redirect routes`);
