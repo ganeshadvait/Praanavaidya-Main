@@ -29,6 +29,36 @@ export function checkOrigin(request: Request, url: URL): Response | null {
   return null;
 }
 
+/**
+ * Stricter than checkOrigin: the request must come from this site's own pages. Browsers always
+ * send an Origin header on a POST made with fetch(), so a missing Origin means a script/bot
+ * (curl, etc.) and is refused. Returns an error response, or null when allowed.
+ */
+export function requireSameOrigin(request: Request, url: URL): Response | null {
+  const origin = request.headers.get('origin');
+  if (!origin) {
+    // some privacy tools strip Origin; accept them only when the browser says it is same-origin
+    return request.headers.get('sec-fetch-site') === 'same-origin' ? null : json({ ok: false, error: 'forbidden' }, 403);
+  }
+  return checkOrigin(request, url);
+}
+
+/**
+ * Best-effort rate limit per client IP (per serverless instance, so not exact across instances).
+ * For a hard limit add a Vercel Firewall rate-limit rule on /api/*.
+ */
+const hits = new Map<string, number[]>();
+export function rateLimited(request: Request, max = 5, windowMs = 10 * 60_000): boolean {
+  const ip = (request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
+  if (!ip) return false;
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < windowMs);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] > windowMs) hits.delete(k);
+  return recent.length > max;
+}
+
 /** Reads a JSON or form-encoded body into trimmed string fields. */
 export async function readFields(request: Request): Promise<Fields> {
   const type = request.headers.get('content-type') || '';
