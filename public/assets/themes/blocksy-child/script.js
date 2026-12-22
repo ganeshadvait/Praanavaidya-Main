@@ -1,4 +1,3 @@
-console.log("scripts loading");
 
 /* =====================================================
    HEADER SCRIPTS (NEW VERSION + FIXED DOCTORS)

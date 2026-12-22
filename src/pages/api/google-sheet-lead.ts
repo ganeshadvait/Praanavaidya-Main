@@ -6,19 +6,27 @@
  */
 import type { APIRoute } from 'astro';
 import { forms } from '@/config/forms';
-import { checkOrigin, readFields, missing, forward, json } from './_shared';
+import { requireSameOrigin, rateLimited, readFields, missing, forward, json } from './_shared';
 
 export const prerender = false;
 
 const SHEET_FIELDS = ['form_type', 'full_name', 'country_code', 'phone_number', 'email', 'message', 'page_url'];
 
 export const POST: APIRoute = async ({ request, url }) => {
-  const blocked = checkOrigin(request, url);
+  // only this site's own pages may post (a missing Origin = script/bot)
+  const blocked = requireSameOrigin(request, url);
   if (blocked) return blocked;
+  if (rateLimited(request)) return json({ ok: false, error: 'too many requests' }, 429);
 
   const f = await readFields(request);
   const gaps = missing(f, ['full_name', 'phone_number', 'page_url']);
   if (gaps.length) return json({ ok: false, error: `missing: ${gaps.join(', ')}` }, 400);
+
+  // basic server-side validation (the browser checks too, but bots skip the browser)
+  const digits = f.phone_number.replace(/\D/g, '');
+  if (digits.length < 7 || digits.length > 15) return json({ ok: false, error: 'invalid phone_number' }, 400);
+  if (f.full_name.length > 100) return json({ ok: false, error: 'invalid full_name' }, 400);
+  if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return json({ ok: false, error: 'invalid email' }, 400);
 
   // spam trap filled: answer success so bots learn nothing, but don't email it
   if (f.website) return json({ ok: true });

@@ -5,9 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/vercel-postbuild.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "verify:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "^11.0.22",

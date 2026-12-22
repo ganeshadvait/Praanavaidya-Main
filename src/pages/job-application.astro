@@ -62,7 +62,7 @@ const seo = {
       "https://praanavaidya.com/job-application/"
     ]
   ],
-  "jsonLd": "{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/praanavaidya.com\\/job-application\\/\",\"url\":\"https:\\/\\/praanavaidya.com\\/job-application\\/\",\"name\":\"Job Application - Praanavaidya\",\"isPartOf\":{\"@id\":\"https:\\/\\/praanavaidya.com\\/#website\"},\"datePublished\":\"2026-06-29T16:41:18+00:00\",\"dateModified\":\"2026-06-30T00:58:19+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/praanavaidya.com\\/job-application\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/praanavaidya.com\\/job-application\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/praanavaidya.com\\/job-application\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/praanavaidya.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Job Application\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/praanavaidya.com\\/#website\",\"url\":\"https:\\/\\/praanavaidya.com\\/\",\"name\":\"Praanavaidya Ayurvedic Hospitals\",\"description\":\"\",\"publisher\":{\"@id\":\"https:\\/\\/praanavaidya.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/praanavaidya.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/praanavaidya.com\\/#organization\",\"name\":\"PraanavaidyaAyurvedic Hospitals\",\"url\":\"https:\\/\\/praanavaidya.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/praanavaidya.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/praanavaidya.com\\/images\\/2026\\/03\\/Logo-Pranavadhya.webp\",\"contentUrl\":\"https:\\/\\/praanavaidya.com\\/images\\/2026\\/03\\/Logo-Pranavadhya.webp\",\"width\":1020,\"height\":403,\"caption\":\"PraanavaidyaAyurvedic Hospitals\"},\"image\":{\"@id\":\"https:\\/\\/praanavaidya.com\\/#\\/schema\\/logo\\/image\\/\"},\"sameAs\":[\"https:\\/\\/www.facebook.com\\/people\\/Praanavaidya\\/100086202962051\\/\"]}]}"
+  "jsonLd": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://praanavaidya.com/job-application/\",\"url\":\"https://praanavaidya.com/job-application/\",\"name\":\"Job Application - Praanavaidya\",\"isPartOf\":{\"@id\":\"https://praanavaidya.com/#website\"},\"datePublished\":\"2026-06-29T16:41:18+00:00\",\"dateModified\":\"2026-06-30T00:58:19+00:00\",\"breadcrumb\":{\"@id\":\"https://praanavaidya.com/job-application/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https://praanavaidya.com/job-application/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://praanavaidya.com/job-application/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://praanavaidya.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Job Application\"}]},{\"@type\":\"WebSite\",\"@id\":\"https://praanavaidya.com/#website\",\"url\":\"https://praanavaidya.com/\",\"name\":\"Praanavaidya Ayurvedic Hospitals\",\"description\":\"\",\"publisher\":{\"@id\":\"https://praanavaidya.com/#organization\"},\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https://praanavaidya.com/#organization\",\"name\":\"Praanavaidya Ayurvedic Hospitals\",\"url\":\"https://praanavaidya.com/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https://praanavaidya.com/#/schema/logo/image/\",\"url\":\"https://praanavaidya.com/images/2026/03/Logo-Pranavadhya.webp\",\"contentUrl\":\"https://praanavaidya.com/images/2026/03/Logo-Pranavadhya.webp\",\"width\":1020,\"height\":403,\"caption\":\"Praanavaidya Ayurvedic Hospitals\"},\"image\":{\"@id\":\"https://praanavaidya.com/#/schema/logo/image/\"},\"sameAs\":[\"https://www.facebook.com/people/Praanavaidya/100086202962051/\"]}]}"
 };
 
 const page = {
@@ -287,11 +287,9 @@ const page = {
         var statusEl = document.getElementById('pvFormStatus');
 
         if (!form) {
-          console.log('PV FORM NOT FOUND');
           return;
         }
 
-        console.log('PV FORM SCRIPT LOADED');
 
         /* ───────────────────────── Validators ───────────────────────── */
 
@@ -543,7 +541,6 @@ const page = {
           e.preventDefault();
           e.stopPropagation();
 
-          console.log('PV FORM SUBMIT TRIGGERED');
 
           setStatus('', '');
 
@@ -625,15 +622,24 @@ const page = {
             var params = new URLSearchParams();
             params.append('payload', JSON.stringify(payload));
 
-            console.log('Sending to Apps Script:', WEB_APP_URL);
 
-            await fetch(WEB_APP_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              body: params
-            });
-
-            console.log('Apps Script request sent');
+            // Apps Script answers with Access-Control-Allow-Origin: *, so the reply can be read
+            // (a form-encoded POST is a "simple" request: no preflight). Only report success when
+            // the script actually accepted the application.
+            var res;
+            try {
+              res = await fetch(WEB_APP_URL, { method: 'POST', body: params });
+            } catch (netErr) {
+              throw new Error('We could not confirm your application was received. Please check your internet connection and try again.');
+            }
+            var replyText = await res.text().catch(function () { return ''; });
+            var reply = null;
+            try { reply = JSON.parse(replyText); } catch (e) { /* plain-text reply */ }
+            var rejected = !res.ok ||
+              (reply && (reply.ok === false || reply.success === false || reply.status === 'error' || reply.result === 'error'));
+            if (rejected) {
+              throw new Error((reply && (reply.message || reply.error)) || 'Your application could not be submitted. Please try again.');
+            }
 
             setStatus('Application submitted successfully.', 'ok');
             alert('Application submitted successfully.');
