@@ -40,7 +40,7 @@ let urls = [];
   const sm = await get(`${BASE}/sitemap.xml`);
   check('Sitemaps', '/sitemap.xml loads (same index)', sm.status === 200 && /<sitemapindex/.test(await sm.text()), `HTTP ${sm.status}`);
   const offHost = urls.filter((u) => !u.startsWith('https://www.praanavaidya.com/'));
-  check('Sitemaps', 'Every sitemap URL is https://www.praanavaidya.com/…', offHost.length === 0, offHost.slice(0, 5).join(' '));
+  check('Sitemaps', 'Every sitemap URL is https://www.praanavaidya.com/…', urls.length > 0 && offHost.length === 0, urls.length ? offHost.slice(0, 5).join(' ') : 'no URLs to check');
 }
 {
   const list = QUICK ? urls.filter((_, i) => i % Math.ceil(urls.length / 40) === 0) : urls;
@@ -49,7 +49,7 @@ let urls = [];
     const r = await get(u.replace('https://www.praanavaidya.com', BASE)).catch((e) => ({ status: 'ERR ' + e.message }));
     if (r.status !== 200) bad.push(`${u} -> ${r.status}${r.headers?.get?.('location') ? ' ' + r.headers.get('location') : ''}`);
   });
-  check('Pages', `All ${list.length} sitemap URLs return 200`, bad.length === 0, bad.slice(0, 10).join('\n      '));
+  check('Pages', `All ${list.length} sitemap URLs return 200`, list.length > 0 && bad.length === 0, list.length ? bad.slice(0, 10).join('\n      ') : 'no URLs to check');
 }
 
 // 2. redirects
