@@ -12,7 +12,7 @@ const seo = z.object({
 
 /**
  * Blog posts, fetched from the WordPress blog (https://blog.praanavaidya.com) on every build.
- * The slug is the URL (https://praanavaidya.com/<slug>/). See src/lib/wordpress.ts.
+ * The slug is the URL (https://www.praanavaidya.com/<slug>/). See src/lib/wordpress.ts.
  * HTML fields (title, heroLabel, heroExcerpt, content, card.excerpt) are rendered as-is.
  */
 const posts = defineCollection({

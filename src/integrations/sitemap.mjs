@@ -93,11 +93,11 @@ export default function sitemap() {
         const indexBody = index
           .map((s) => `\t<sitemap>\n\t\t<loc>${esc(s.loc)}</loc>${s.lastmod ? `\n\t\t<lastmod>${esc(s.lastmod)}</lastmod>` : ''}\n\t</sitemap>`)
           .join('\n');
-        fs.writeFileSync(
-          path.join(outDir, 'sitemap_index.xml'),
-          `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexBody}\n</sitemapindex>\n`,
-        );
-        logger.info(`sitemap_index.xml: ${index.length} sitemaps`);
+        const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexBody}\n</sitemapindex>\n`;
+        // /sitemap_index.xml is the old Yoast name (already in Search Console);
+        // /sitemap.xml is the conventional name tools and crawlers try first. Same content.
+        for (const file of ['sitemap_index.xml', 'sitemap.xml']) fs.writeFileSync(path.join(outDir, file), indexXml);
+        logger.info(`sitemap_index.xml + sitemap.xml: ${index.length} sitemaps`);
       },
     },
   };

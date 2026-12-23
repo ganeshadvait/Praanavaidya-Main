@@ -2,7 +2,7 @@
  * Content loader: pulls blog posts from the WordPress blog (https://blog.praanavaidya.com)
  * through its REST API on every build, so the blog is the single source of truth.
  *
- * Posts are published on this site at https://praanavaidya.com/<slug>/.
+ * Posts are published on this site at https://www.praanavaidya.com/<slug>/.
  *
  * - SEO: posts that existed before the move keep their original Yoast data
  *   (src/data/post-seo.json). If Yoast is installed on the blog later, its
@@ -15,7 +15,7 @@ import type { Loader } from 'astro/loaders';
 import categories from '../data/categories.json';
 import postSeo from '../data/post-seo.json';
 
-const SITE = 'https://praanavaidya.com';
+const SITE = 'https://www.praanavaidya.com';
 const WP_URL = (import.meta.env.WP_URL || process.env.WP_URL || 'https://blog.praanavaidya.com').replace(/\/$/, '');
 const DEFAULT_AUTHOR = { slug: 'preethi', name: 'Praanavaidya' };
 /** Default WordPress sample content that must never be published on the site. */
@@ -61,6 +61,8 @@ function rewriteLinks(html: string): string {
     // Uploads from the old WordPress site on the main domain stop existing once the domain
     // points at this site; this site keeps copies of them under /images/.
     .replace(/https?:\/\/(?:www\.)?praanavaidya\.com\/wp-content\/uploads\//g, '/images/')
+    // the site lives on www: point links at the non-www domain straight at www (no redirect hop)
+    .replace(/https?:\/\/(?:www\.)?praanavaidya\.com(?=[/?#"'])/g, SITE)
     // renamed page (old misspelled URL still redirects, but link straight to the new one)
     .replace(/(href=["'](?:https?:\/\/(?:www\.)?praanavaidya\.com)?\/(?:ayurvedic-)?treatments?\/)diabates(?:-reversal)?\//g, '$1diabetes/')
     .replace(/(href=["'](?:https?:\/\/(?:www\.)?praanavaidya\.com)?\/)treatments?\/diabetes\//g, '$1ayurvedic-treatments/diabetes/');
@@ -178,7 +180,7 @@ function generatedSeo(p: any, slug: string, author: string, image?: { url: strin
 function yoastSeo(y: any): Seo | null {
   if (!y?.title) return null;
   const host = WP_URL.replace(/^https?:\/\//, '');
-  const fix = (s: string) => s.split(`https://${host}`).join(SITE).split(`http://${host}`).join(SITE);
+  const fix = (s: string) => s.replace(new RegExp(`https?://(?:${host.replace(/\./g, '\\.')}|(?:www\\.)?praanavaidya\\.com)(?=[/?#"']|$)`, 'g'), SITE);
   const meta: [string, string, string][] = [];
   if (y.description) meta.push(['name', 'description', y.description]);
   for (const [k, v] of Object.entries<any>({ 'og:locale': y.og_locale, 'og:type': y.og_type, 'og:title': y.og_title, 'og:description': y.og_description, 'og:url': y.og_url, 'og:site_name': y.og_site_name, 'article:published_time': y.article_published_time, 'article:modified_time': y.article_modified_time }))

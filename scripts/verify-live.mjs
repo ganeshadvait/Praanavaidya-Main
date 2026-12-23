@@ -1,6 +1,6 @@
 // Post-migration check of the live site (or a Vercel preview URL).
 //
-//   npm run verify:live                                  -> checks https://praanavaidya.com
+//   npm run verify:live                                  -> checks https://www.praanavaidya.com
 //   npm run verify:live -- https://my-preview.vercel.app -> checks a preview deployment
 //   add --quick to test only 40 sitemap URLs instead of all
 //
@@ -9,9 +9,9 @@
 import fs from 'node:fs';
 
 const args = process.argv.slice(2);
-const BASE = (args.find((a) => a.startsWith('http')) || 'https://praanavaidya.com').replace(/\/$/, '');
+const BASE = (args.find((a) => a.startsWith('http')) || 'https://www.praanavaidya.com').replace(/\/$/, '');
 const QUICK = args.includes('--quick');
-const isProd = /^https:\/\/praanavaidya\.com$/.test(BASE);
+const isProd = /^https:\/\/www\.praanavaidya\.com$/.test(BASE);
 const redirects = JSON.parse(fs.readFileSync(new URL('../src/data/redirects.json', import.meta.url), 'utf8'));
 const imageRedirects = JSON.parse(fs.readFileSync(new URL('../src/data/image-redirects.json', import.meta.url), 'utf8'));
 
@@ -31,18 +31,22 @@ let urls = [];
   const maps = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   check('Sitemaps', 'sitemap_index.xml loads with 8 sitemaps', r.status === 200 && maps.length >= 8, `HTTP ${r.status}, ${maps.length} sitemaps`);
   for (const m of maps) {
-    const s = await get(m.replace('https://praanavaidya.com', BASE));
+    const s = await get(m.replace('https://www.praanavaidya.com', BASE));
     const body = await s.text();
     urls.push(...[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]));
     if (s.status !== 200) check('Sitemaps', m, false, `HTTP ${s.status}`);
   }
   check('Sitemaps', 'URLs listed', urls.length > 400, `${urls.length} URLs`);
+  const sm = await get(`${BASE}/sitemap.xml`);
+  check('Sitemaps', '/sitemap.xml loads (same index)', sm.status === 200 && /<sitemapindex/.test(await sm.text()), `HTTP ${sm.status}`);
+  const offHost = urls.filter((u) => !u.startsWith('https://www.praanavaidya.com/'));
+  check('Sitemaps', 'Every sitemap URL is https://www.praanavaidya.com/…', offHost.length === 0, offHost.slice(0, 5).join(' '));
 }
 {
   const list = QUICK ? urls.filter((_, i) => i % Math.ceil(urls.length / 40) === 0) : urls;
   const bad = [];
   await pool(list, 8, async (u) => {
-    const r = await get(u.replace('https://praanavaidya.com', BASE)).catch((e) => ({ status: 'ERR ' + e.message }));
+    const r = await get(u.replace('https://www.praanavaidya.com', BASE)).catch((e) => ({ status: 'ERR ' + e.message }));
     if (r.status !== 200) bad.push(`${u} -> ${r.status}${r.headers?.get?.('location') ? ' ' + r.headers.get('location') : ''}`);
   });
   check('Pages', `All ${list.length} sitemap URLs return 200`, bad.length === 0, bad.slice(0, 10).join('\n      '));
@@ -94,15 +98,15 @@ let urls = [];
   const fav = await get(`${BASE}/favicon.ico`);
   check('Headers', '/favicon.ico exists', fav.status === 200, `HTTP ${fav.status}`);
   const robots = await (await get(`${BASE}/robots.txt`)).text();
-  check('SEO', 'robots.txt points to sitemap_index.xml', /Sitemap: https:\/\/praanavaidya\.com\/sitemap_index\.xml/.test(robots));
+  check('SEO', 'robots.txt points to sitemap_index.xml', /Sitemap: https:\/\/www\.praanavaidya\.com\/sitemap_index\.xml/.test(robots));
   const home = await r.text();
-  check('SEO', 'Homepage canonical is https://praanavaidya.com/', /<link rel="canonical" href="https:\/\/praanavaidya\.com\/"/.test(home));
+  check('SEO', 'Homepage canonical is https://www.praanavaidya.com/', /<link rel="canonical" href="https:\/\/www\.praanavaidya\.com\/"/.test(home));
   check('SEO', 'Homepage has no noindex', !/<meta name="robots" content="[^"]*noindex/.test(home));
   check('SEO', 'Google Tag Manager present', /GTM-TNRHSLB7/.test(home));
   if (isProd) {
-    const www = await get('https://www.praanavaidya.com/');
-    check('Domain', 'www.praanavaidya.com redirects to praanavaidya.com', [301, 308].includes(www.status) && /^https:\/\/praanavaidya\.com\/?$/.test(www.headers.get('location') || ''), `${www.status} ${www.headers.get('location')}`);
-    const http = await get('http://praanavaidya.com/');
+    const apex = await get('https://praanavaidya.com/contact-us/');
+    check('Domain', 'praanavaidya.com redirects to www (path kept)', [301, 308].includes(apex.status) && /^https:\/\/www\.praanavaidya\.com\/contact-us\/?$/.test(apex.headers.get('location') || ''), `${apex.status} ${apex.headers.get('location')}`);
+    const http = await get('http://www.praanavaidya.com/');
     check('Domain', 'http:// redirects to https://', [301, 308].includes(http.status) && /^https:/.test(http.headers.get('location') || ''), `${http.status} ${http.headers.get('location')}`);
   }
 }
