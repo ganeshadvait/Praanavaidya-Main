@@ -61,6 +61,11 @@ function rewriteLinks(html: string): string {
     // Uploads from the old WordPress site on the main domain stop existing once the domain
     // points at this site; this site keeps copies of them under /images/.
     .replace(/https?:\/\/(?:www\.)?praanavaidya\.com\/wp-content\/uploads\//g, '/images/')
+    // old WhatsApp number still written in many posts' contact lines -> current number
+    .replace(/(wa\.me\/|phone=)\+?(?:91)?9611773811/g, '$1918065903131')
+    .replace(/(?:\+91[\s-]?)?96117[\s-]?73811/g, '+91 80 6590 3131')
+    // old call number in posts' contact lines and tel: links -> the main site number (08065903131)
+    .replace(/80([\s-]?)6590([\s-]?)3127/g, '80$16590$23131')
     // the site lives on www: point links at the non-www domain straight at www (no redirect hop)
     .replace(/https?:\/\/(?:www\.)?praanavaidya\.com(?=[/?#"'])/g, SITE)
     // renamed page (old misspelled URL still redirects, but link straight to the new one)
