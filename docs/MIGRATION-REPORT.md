@@ -9,7 +9,7 @@ Prepared 22 Dec 2026, branch `overall-testing`. Use it to check the site after t
 ## 1. Quick post-migration check (run this first)
 
 ```sh
-npm run verify:live                                   # checks https://praanavaidya.com
+npm run verify:live                                   # checks https://www.praanavaidya.com
 npm run verify:live -- https://<preview>.vercel.app   # the same checks on a Vercel preview
 npm run verify:live -- --quick                        # tests 40 sitemap pages instead of all ~430
 ```
@@ -22,7 +22,7 @@ npm run verify:live -- --quick                        # tests 40 sitemap pages i
 | Redirects | All 86 old WordPress URLs 301 to the right page; `/about-us` → `/about-us/` (308); unknown URLs → 404 |
 | Old image URLs | `/wp-content/uploads/...` → `/images/...` (or the new `.webp`/`.jpg`), and anything else → blog host |
 | Headers | Served by Vercel, HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP, 30-day image cache, `/favicon.ico` |
-| Domain / SEO | www → apex, http → https, robots.txt sitemap line, homepage canonical, no noindex, GTM present |
+| Domain / SEO | praanavaidya.com → www (path kept), /sitemap.xml, every sitemap URL on www, http → https, robots.txt sitemap line, homepage canonical, no noindex, GTM present |
 | Forms API | GET → 405, bot POST → 403, invalid phone → 400, spam-trap → 200 (not forwarded) |
 | Blog | Blog REST API reachable (needed by every build); blog → main-site redirect (**WARN** until the blog fix) |
 
@@ -104,14 +104,14 @@ Before the switch, run against today's WordPress site: 11 pass, 19 fail (the Ver
 - [ ] Lower the DNS TTL to about 5 minutes, one day ahead.
 
 ### Switch
-- [ ] Vercel → Domains: add `praanavaidya.com` and `www.praanavaidya.com` (www redirects to apex).
+- [ ] Vercel → Domains: add `praanavaidya.com` and `www.praanavaidya.com` — **www is primary**; `praanavaidya.com` redirects (308) to `www.praanavaidya.com`.
 - [ ] Change the DNS records to the values Vercel shows. **Leave `blog.praanavaidya.com` pointing at Hostinger.**
 - [ ] Wait for Vercel to issue the SSL certificate.
 
 ### Right after
 - [ ] `npm run verify:live` → all PASS except the blog WARN.
 - [ ] One real enquiry from the live domain.
-- [ ] Google Search Console: submit `https://praanavaidya.com/sitemap_index.xml`.
+- [ ] Google Search Console: submit `https://www.praanavaidya.com/sitemap_index.xml` (also served as `/sitemap.xml`).
 - [ ] GTM / GA4 real-time view shows visits; the Meta pixel fires.
 - [ ] Publish or update a test post on the blog, and check that Vercel rebuilds and the post appears. This needs the Vercel Deploy Hook URL in the blog's `wp-config.php` (`PV_BUILD_HOOK_URL`).
 

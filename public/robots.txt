@@ -3,6 +3,6 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://praanavaidya.com/sitemap_index.xml
+Sitemap: https://www.praanavaidya.com/sitemap_index.xml
 # ---------------------------
 # END YOAST BLOCK

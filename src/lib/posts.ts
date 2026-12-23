@@ -51,7 +51,7 @@ export function pageMeta(pages: PageMap, n: number, base: string): PageMeta {
   const exact = pages[String(n)];
   if (exact) return exact;
   const first = pages['1'] ?? Object.values(pages)[0]!;
-  const url = `https://praanavaidya.com${pageUrl(base, n)}`;
+  const url = `https://www.praanavaidya.com${pageUrl(base, n)}`;
   const title = first.seo.title.replace(/ - Praanavaidya$/, ` - Page ${n} - Praanavaidya`);
   return {
     bodyClass: first.bodyClass.replace(/\bpaged-\d+\b/g, '').trim() + ` paged paged-${n}`,
