@@ -58,6 +58,12 @@ export default {
           '0%': { opacity: '1', transform: 'scale(1)' },
           '100%': { opacity: '0', transform: 'scale(0.5)' },
         },
+        // phone icon "ringing": a quick shake, then a pause before the next ring
+        'phone-ring': {
+          '0%, 40%, 100%': { transform: 'rotate(0deg)' },
+          '5%, 15%, 25%': { transform: 'rotate(-18deg)' },
+          '10%, 20%, 30%': { transform: 'rotate(18deg)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 0.3s ease-out forwards',
@@ -67,6 +73,7 @@ export default {
         'fade-out': 'fade-out 0.4s ease forwards',
         'pop-in': 'pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
         'pop-out': 'pop-out 0.35s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards',
+        'phone-ring': 'phone-ring 2s ease-in-out infinite',
       },
       transitionTimingFunction: {
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
